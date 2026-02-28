@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hibe & Destekler — DDX</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/hibeler.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <a
+          id="btn-back"
+          href="firmalar.html"
+          class="btn btn-ghost btn-sm"
+          aria-label="Geri dön"
+          style="gap:6px;"
+        >
+          ← Geri
+        </a>
+        <div>
+          <div id="hdr-firm-name" class="header-title">Hibe & Destekler</div>
+          <div class="header-subtitle">Yararlanılabilecek Destek Programları</div>
+        </div>
+      </div>
+      <div class="header-meta" id="hdr-meta">
+        <!-- JS ile doldurulacak -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container">
+
+      <!-- ── FİRMA KİŞİSELLEŞTİRME BANNER (sadece ?firma param varsa) ── -->
+      <div id="hib-firma-card" class="hib-firma-card hidden animate-fadeIn" role="region" aria-label="Firma profili">
+        <!-- JS ile doldurulacak -->
+      </div>
+
+      <!-- ── İSTATİSTİK BAR ── -->
+      <div id="hib-stats" class="hib-stats-row animate-fadeIn" role="region" aria-label="Program istatistikleri">
+        <!-- JS ile doldurulacak -->
+      </div>
+
+      <!-- ── FİLTRE & ARAMA ── -->
+      <div class="hib-filter-section animate-fadeIn">
+
+        <!-- Arama satırı -->
+        <div class="hib-search-row">
+          <div class="hib-search-wrap">
+            <span class="hib-search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="hib-search"
+              class="hib-search-input"
+              placeholder="Program adı, kurum veya etiket ara..."
+              oninput="onSearchChange()"
+              aria-label="Program ara"
+            />
+          </div>
+        </div>
+
+        <!-- Kategori filtreleri -->
+        <div class="hib-filter-group" role="group" aria-label="Kategori filtresi">
+          <span class="hib-filter-group-label">Kategori</span>
+          <div class="hib-filter-row">
+            <button class="hib-filter-btn hib-filter-btn--kategori active" data-val="all"   onclick="setFilter('kategori','all',this)">Tümü</button>
+            <button class="hib-filter-btn hib-filter-btn--kategori" data-val="dijital"       onclick="setFilter('kategori','dijital',this)">💻 Dijital</button>
+            <button class="hib-filter-btn hib-filter-btn--kategori" data-val="arge"          onclick="setFilter('kategori','arge',this)">🔬 Ar-Ge</button>
+            <button class="hib-filter-btn hib-filter-btn--kategori" data-val="uretim"        onclick="setFilter('kategori','uretim',this)">⚙️ Üretim</button>
+            <button class="hib-filter-btn hib-filter-btn--kategori" data-val="ihracat"       onclick="setFilter('kategori','ihracat',this)">🌍 İhracat</button>
+            <button class="hib-filter-btn hib-filter-btn--kategori" data-val="insan"         onclick="setFilter('kategori','insan',this)">👥 İnsan Kay.</button>
+          </div>
+        </div>
+
+        <!-- Tür filtreleri -->
+        <div class="hib-filter-group" role="group" aria-label="Tür filtresi">
+          <span class="hib-filter-group-label">Destek Türü</span>
+          <div class="hib-filter-row">
+            <button class="hib-filter-btn hib-filter-btn--tur active" data-val="all"         onclick="setFilter('tur','all',this)">Tüm Türler</button>
+            <button class="hib-filter-btn hib-filter-btn--tur hib-tur--hibe" data-val="hibe" onclick="setFilter('tur','hibe',this)">🟢 Hibe</button>
+            <button class="hib-filter-btn hib-filter-btn--tur hib-tur--kredi" data-val="kredi" onclick="setFilter('tur','kredi',this)">🟡 Kredi</button>
+            <button class="hib-filter-btn hib-filter-btn--tur hib-tur--vergi" data-val="vergi" onclick="setFilter('tur','vergi',this)">🟣 Vergi Avantajı</button>
+            <button class="hib-filter-btn hib-filter-btn--tur hib-tur--danismanlik" data-val="danismanlik" onclick="setFilter('tur','danismanlik',this)">🔵 Danışmanlık</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── HIBE KARTLARI ── -->
+      <div id="hib-results-header" class="hib-results-header animate-fadeIn">
+        <!-- JS ile doldurulacak -->
+      </div>
+
+      <div
+        id="hib-grid"
+        class="hib-grid animate-fadeIn"
+        role="list"
+        aria-label="Hibe ve destek programları"
+      >
+        <!-- JS ile doldurulacak -->
+      </div>
+
+      <!-- Alt bilgi -->
+      <div class="text-center mt-lg" style="padding-bottom: 32px;">
+        <p class="text-xs text-muted">
+          Bu liste bilgilendirme amaçlıdır. Başvuru öncesi ilgili kurumun resmi web sitesini kontrol ediniz.
+          &bull; Tüm tutarlar azami destek miktarını göstermektedir &bull; Son başvuru tarihleri değişebilir.
+        </p>
+      </div>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/hibeler-data.js"></script>
+  <script src="js/hibeler.js"></script>
+</body>
+</html>

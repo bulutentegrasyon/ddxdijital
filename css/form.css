@@ -1,0 +1,503 @@
+/**
+ * form.css — Değerlendirme Formu ve Firma Ekleme Formu Stilleri
+ * ==============================================================
+ * degerlendirme.html ve firma-ekle.html sayfalarına özel bileşenler:
+ * sidebar, soru kartları, seviye butonları, ilerleme çubuğu.
+ */
+
+/* ─── SAYFA LAYOUT ─── */
+.assessment-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ─── ÜST BAR ─── */
+.assessment-topbar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+  position: sticky;
+  top: var(--header-height);
+  z-index: 90;
+}
+
+.assessment-topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.topbar-firm-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.topbar-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.topbar-progress-wrap {
+  flex: 1;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.topbar-counter {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  text-align: right;
+}
+
+/* ─── SIDEBAR ─── */
+.assessment-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 72px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sidebar-title {
+  padding: 14px 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.sidebar-dims {
+  padding: 8px 0;
+}
+
+.sidebar-dim-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-dim-item:hover {
+  background: var(--bg-elevated);
+}
+
+.sidebar-dim-item.active {
+  background: var(--bg-elevated);
+  border-left-color: var(--dim-color);
+}
+
+.sidebar-dim-item.active .sidebar-dim-name {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.sidebar-dim-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.sidebar-dim-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-dim-name {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-dim-progress {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 2px;
+}
+
+.sidebar-dim-check {
+  font-size: 0.875rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.sidebar-dim-item.completed .sidebar-dim-check {
+  opacity: 1;
+}
+
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── SORU KARTLARI ─── */
+.questions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.question-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  animation: fadeIn 0.3s ease both;
+}
+
+.question-card.answered {
+  border-color: var(--border-light);
+}
+
+.question-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.question-number {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.question-text {
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.question-current-badge {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ─── SEVİYE BUTONLARI ─── */
+.question-levels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+}
+
+.level-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 14px 10px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  text-align: center;
+  min-height: 90px;
+}
+
+.level-btn:last-child {
+  border-right: none;
+}
+
+.level-btn:hover {
+  background: var(--bg-elevated);
+}
+
+.level-btn.selected {
+  background: color-mix(in srgb, var(--dim-color, var(--primary)) 10%, transparent);
+}
+
+.level-btn-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 2px solid transparent;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.level-btn.selected .level-btn-num {
+  background: var(--dim-color, var(--primary));
+  color: #fff;
+  border-color: var(--dim-color, var(--primary));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--dim-color, var(--primary)) 40%, transparent);
+}
+
+.level-btn-desc {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  transition: color 0.15s;
+}
+
+.level-btn.selected .level-btn-desc {
+  color: var(--text-secondary);
+}
+
+/* ─── BOT NAVİGASYON ─── */
+.dimension-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── FİRMA EKLEME FORMU ─── */
+.firm-form-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.form-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.form-section-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-full {
+  grid-column: 1 / -1;
+}
+
+/* ─── HİBE PROFİL ÖNİZLEME ŞERIDI ─── */
+.hibe-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 16px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hibe-preview::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #22c55e, #0ea5e9, #7c3aed);
+  border-radius: 12px 12px 0 0;
+}
+
+.hibe-preview-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.hibe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.775rem;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 9px;
+}
+
+.hibe-chip--green  { background: rgba(34,197,94,0.1);  border-color: rgba(34,197,94,0.3);  color: #22c55e; }
+.hibe-chip--purple { background: rgba(124,58,237,0.1); border-color: rgba(124,58,237,0.3); color: #7c3aed; }
+.hibe-chip--amber  { background: rgba(217,119,6,0.1);  border-color: rgba(217,119,6,0.3);  color: #d97706; }
+.hibe-chip--blue   { background: rgba(37,99,235,0.1);  border-color: rgba(37,99,235,0.3);  color: #2563eb; }
+
+/* ─── HİBE UYGUNLUK FORMU EKLERİ ─── */
+.form-section-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: -10px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.form-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  user-select: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.form-check:hover {
+  border-color: var(--primary);
+  background: var(--bg-overlay);
+}
+
+.form-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-surface);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.form-check input[type="checkbox"]:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.form-check input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.form-check-label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.form-check-label strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-check-label span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* KOBİ ölçeği otomatik öneri rozeti */
+.kobi-auto-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 12px;
+  background: rgba(37,99,235,0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(37,99,235,0.2);
+  margin-top: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.kobi-auto-hint:hover {
+  opacity: 0.8;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .assessment-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .assessment-sidebar {
+    position: static;
+    display: none; /* Mobilde gizle, hamburger menü eklenebilir */
+  }
+
+  .question-levels {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .level-btn:nth-child(3) { border-right: none; }
+  .level-btn:nth-child(4) { border-right: 1px solid var(--border); }
+}
+
+@media (max-width: 600px) {
+  .question-levels { grid-template-columns: 1fr; }
+  .level-btn { border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; min-height: auto; text-align: left; }
+  .level-btn:last-child { border-bottom: none; }
+  .form-grid-2 { grid-template-columns: 1fr; }
+}

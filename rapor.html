@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3A Rapor — DDX</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/rapor.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header no-print" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <button
+          class="btn btn-ghost btn-sm"
+          onclick="goToDashboard()"
+          aria-label="Dashboard'a geri dön"
+          title="Dashboard'a Dön"
+          style="gap:6px;"
+        >
+          ← Geri
+        </button>
+        <div>
+          <div id="hdr-firm-name" class="header-title">Rapor Yükleniyor...</div>
+          <div class="header-subtitle">D3A Değerlendirme Raporu</div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <a
+          id="btn-edit-info"
+          href="#"
+          class="btn btn-ghost btn-sm"
+          aria-label="Firma bilgilerini düzenle"
+          title="Firma Bilgilerini Düzenle"
+        >
+          ⚙️ Firma
+        </a>
+        <a
+          id="btn-edit"
+          href="#"
+          class="btn btn-secondary btn-sm"
+          aria-label="Değerlendirmeyi düzenle"
+          title="Değerlendirmeyi Düzenle"
+        >
+          ✏️ Düzenle
+        </a>
+        <button
+          class="btn btn-secondary btn-sm"
+          onclick="confirmNewAssessment()"
+          aria-label="Yeni değerlendirme başlat"
+          title="Yeni Değerlendirme Başlat"
+        >
+          🔄 Yeni Değerlendirme
+        </button>
+        <button
+          id="btn-progress"
+          class="btn btn-secondary btn-sm hidden"
+          onclick="goToProgress()"
+          aria-label="İlerleme karşılaştırmasını görüntüle"
+          title="İlerleme Takibi"
+        >
+          📈 İlerleme
+        </button>
+        <button
+          class="btn btn-secondary btn-sm"
+          onclick="window.location.href='hibeler.html?firma='+reportFirmaId"
+          aria-label="Uygun hibe ve destek programlarını görüntüle"
+          title="Hibe & Destekler"
+        >
+          🏛️ Hibeler
+        </button>
+        <button
+          id="btn-digital"
+          class="btn btn-secondary btn-sm"
+          onclick="window.location.href='dijital-gereksinim.html?firma='+reportFirmaId"
+          aria-label="Dijital dönüşüm gereksinimleri analizi"
+          title="Dijital Gereksinim Analizi"
+        >
+          💻 Dijital Analiz
+        </button>
+        <button
+          class="btn btn-secondary btn-sm"
+          onclick="goToRoadmap()"
+          aria-label="Dijital dönüşüm yol haritası oluştur"
+          title="Yol Haritası Oluştur"
+        >
+          🗺️ Yol Haritası
+        </button>
+        <button
+          class="btn btn-primary btn-sm"
+          onclick="downloadPDF()"
+          aria-label="Raporu PDF olarak indir"
+          title="PDF İndir"
+        >
+          📥 PDF İndir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container" id="pdf-content">
+
+      <!-- ── RAPOR BAŞLIK KARTI ── -->
+      <div class="report-hero animate-fadeIn" id="report-hero" role="region" aria-label="Firma özeti">
+        <div>
+          <div class="report-firm-name" id="rpt-firm-name">—</div>
+          <div class="report-firm-meta" id="rpt-firm-meta">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+
+        <div class="overall-score-wrap">
+          <div class="overall-score-canvas-wrap">
+            <canvas id="donut-chart" width="140" height="140" aria-label="Genel olgunluk puanı" role="img"></canvas>
+            <div class="overall-score-text">
+              <div class="overall-score-value" id="overall-value">—</div>
+              <div class="overall-score-max">/ 4.0</div>
+            </div>
+          </div>
+          <div id="overall-badge" class="overall-level-badge">—</div>
+        </div>
+      </div>
+
+      <!-- ── GRAFİKLER (Radar + Bar) ── -->
+      <div class="report-charts-row animate-fadeIn">
+
+        <!-- Radar Chart -->
+        <div class="chart-card">
+          <div class="chart-title">Boyut Karşılaştırması</div>
+          <div class="radar-wrap">
+            <canvas id="radar-chart" aria-label="5 boyut radar grafiği" role="img"></canvas>
+          </div>
+          <div class="flex flex-gap-md mt-sm" style="justify-content:center; flex-wrap:wrap;">
+            <div class="flex align-center flex-gap-sm">
+              <div style="width:14px;height:3px;background:#3b82f6;border-radius:2px"></div>
+              <span class="text-xs text-secondary" id="radar-firm-label">Firma</span>
+            </div>
+            <div class="flex align-center flex-gap-sm">
+              <div style="width:14px;height:3px;background:#ef4444;border-radius:2px;border-style:dashed"></div>
+              <span class="text-xs text-secondary">Türkiye KOBİ Ort.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yatay Bar Grafikler -->
+        <div class="chart-card">
+          <div class="chart-title">Boyut Puanları</div>
+          <div class="dim-bar-list" id="dim-bar-list" role="list" aria-label="Boyut puan çubukları">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BOYUT DETAYLARI ── -->
+      <section class="dimension-details animate-fadeIn" id="dimension-details" aria-label="Boyut detayları">
+        <!-- JS ile doldurulacak -->
+      </section>
+
+      <!-- ── GELİŞİM ÖNERİLERİ ── -->
+      <section class="recommendations-section animate-fadeIn" aria-label="Gelişim önerileri">
+        <div class="section-header">
+          <h2 class="section-title">🎯 Öncelikli Gelişim Önerileri</h2>
+          <span class="badge badge-muted">Her boyuttan 2 öneri</span>
+        </div>
+        <div class="recommendations-grid" id="recommendations-grid" role="list">
+          <!-- JS ile doldurulacak -->
+        </div>
+      </section>
+
+      <!-- Rapor alt bilgisi -->
+      <div class="text-center mt-lg" style="padding-bottom: 32px;">
+        <p class="text-xs text-muted">
+          Bu rapor D3A (Dijital Dönüşüm Değerlendirme Aracı) metodolojisine göre hazırlanmıştır.
+          &bull; Boğaziçi Üniversitesi Endüstri 4.0 Platformu &bull;
+          Türkiye KOBİ ortalaması D3A 2019-2020 araştırmasına dayanmaktadır.
+        </p>
+      </div>
+
+    </div><!-- /container #pdf-content -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/rapor.js"></script>
+</body>
+</html>

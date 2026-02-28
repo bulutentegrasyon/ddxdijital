@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3A Değerlendirme — DDX</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/form.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <button
+          class="btn btn-ghost btn-sm"
+          onclick="goToDashboard()"
+          aria-label="Dashboard'a geri dön"
+          title="Dashboard'a Dön"
+          style="gap:6px;"
+        >
+          ← Geri
+        </button>
+        <div>
+          <div id="hdr-firm-name" class="header-title">Firma Yükleniyor...</div>
+          <div class="header-subtitle">D3A Değerlendirme Formu</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="badge badge-muted font-mono" id="hdr-counter">0 / 65</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       İLERLEME ÇUBUĞU (Sticky)
+  ════════════════════════════════ -->
+  <div class="assessment-topbar" role="complementary" aria-label="Değerlendirme ilerlemesi">
+    <div class="assessment-topbar-inner">
+      <div class="topbar-progress-wrap" style="flex:1;">
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="65" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="topbar-counter" id="topbar-counter">0 / 65 soru cevaplandı</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container">
+      <div class="assessment-layout">
+
+        <!-- ── SIDEBAR ── -->
+        <aside class="assessment-sidebar" role="navigation" aria-label="Boyut navigasyonu">
+          <div class="sidebar-title">Değerlendirme Boyutları</div>
+          <nav class="sidebar-dims" id="sidebar-dims">
+            <!-- JS ile doldurulacak -->
+          </nav>
+          <div class="sidebar-footer">
+            <button
+              class="btn btn-secondary w-full"
+              id="btn-view-report"
+              onclick="goToReport(currentFirmaId)"
+              aria-label="Değerlendirme raporunu görüntüle"
+              title="Raporu Görüntüle (en az %50 tamamlanmış olmalı)"
+              disabled
+            >
+              📊 Raporu Görüntüle
+            </button>
+          </div>
+        </aside>
+
+        <!-- ── SORULAR ── -->
+        <div>
+          <!-- Boyut başlığı -->
+          <div class="section-header" id="dim-header">
+            <div>
+              <h1 id="dim-title" class="section-title" style="font-size:1.25rem;"></h1>
+              <p id="dim-subtitle" class="text-muted text-sm"></p>
+            </div>
+            <span id="dim-badge" class="badge badge-muted"></span>
+          </div>
+
+          <!-- Soru kartları -->
+          <div class="questions-container" id="questions-container" role="list" aria-label="Değerlendirme soruları">
+            <!-- JS ile doldurulacak -->
+          </div>
+
+          <!-- Alt navigasyon -->
+          <div class="dimension-nav">
+            <button
+              class="btn btn-secondary"
+              id="btn-prev"
+              onclick="changeDimension(-1)"
+              aria-label="Önceki boyuta git"
+              title="Önceki Boyut"
+              disabled
+            >
+              ← Önceki Boyut
+            </button>
+
+            <div class="text-center text-muted text-sm" id="dim-nav-info">
+              Boyut <span id="dim-current-num">1</span> / 5
+            </div>
+
+            <button
+              class="btn btn-primary"
+              id="btn-next"
+              onclick="changeDimension(1)"
+              aria-label="Sonraki boyuta git"
+              title="Sonraki Boyut"
+            >
+              Sonraki Boyut →
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /assessment-layout -->
+    </div><!-- /container -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/degerlendirme.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yeni Firma Ekle — DDX</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/form.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <button
+          class="btn btn-ghost btn-sm"
+          onclick="goToDashboard()"
+          aria-label="Dashboard'a geri dön"
+          title="Dashboard'a Dön"
+          style="gap:6px;"
+        >
+          ← Geri
+        </button>
+        <div>
+          <div class="header-title">Yeni Firma Ekle</div>
+          <div class="header-subtitle">D3A Değerlendirme Başvurusu</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container">
+      <div class="firm-form-wrapper animate-fadeIn">
+
+        <!-- Hata / Başarı mesajı -->
+        <div id="form-alert" class="hidden" role="alert" aria-live="polite"
+             style="padding:12px 16px; border-radius:8px; margin-bottom:16px; font-size:0.875rem; font-weight:500;">
+        </div>
+
+        <!-- Hibe profil önizleme şeridi -->
+        <div id="hibe-preview" class="hibe-preview hidden" role="region" aria-label="Hibe profili özeti"></div>
+
+        <form id="firm-form" novalidate aria-label="Firma bilgileri formu">
+
+          <!-- ── FİRMA BİLGİLERİ ── -->
+          <div class="form-section">
+            <div class="form-section-title">🏢 Firma Bilgileri</div>
+            <div class="form-grid-2">
+
+              <div class="form-group form-full">
+                <label for="inp-name">Firma Adı <span style="color:#ef4444">*</span></label>
+                <input
+                  type="text"
+                  id="inp-name"
+                  class="form-control"
+                  placeholder="Örn: Yıldız Metal San. A.Ş."
+                  required
+                  maxlength="120"
+                  aria-required="true"
+                  aria-describedby="inp-name-hint"
+                />
+                <span id="inp-name-hint" class="text-xs text-muted">Resmi ticari unvan</span>
+              </div>
+
+              <div class="form-group">
+                <label for="inp-sector">Sektör <span style="color:#ef4444">*</span></label>
+                <select
+                  id="inp-sector"
+                  class="form-control"
+                  required
+                  aria-required="true"
+                >
+                  <option value="">-- Sektör Seçin --</option>
+                  <!-- JS ile doldurulacak -->
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="inp-nace">NACE Kodu</label>
+                <input
+                  type="text"
+                  id="inp-nace"
+                  class="form-control"
+                  placeholder="Örn: 25.11"
+                  maxlength="10"
+                  aria-describedby="inp-nace-hint"
+                  readonly
+                />
+                <span id="inp-nace-hint" class="text-xs text-muted">Sektör seçilince otomatik dolar</span>
+              </div>
+
+              <div class="form-group">
+                <label for="inp-city">İl <span style="color:#ef4444">*</span></label>
+                <input
+                  type="text"
+                  id="inp-city"
+                  class="form-control"
+                  value="Bursa"
+                  required
+                  maxlength="50"
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="inp-district">İlçe</label>
+                <input
+                  type="text"
+                  id="inp-district"
+                  class="form-control"
+                  placeholder="Örn: Nilüfer"
+                  maxlength="60"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="inp-employees">Çalışan Sayısı <span style="color:#ef4444">*</span></label>
+                <input
+                  type="number"
+                  id="inp-employees"
+                  class="form-control"
+                  placeholder="Örn: 85"
+                  min="1"
+                  max="99999"
+                  required
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="inp-revenue">Yıllık Ciro (TL)</label>
+                <input
+                  type="text"
+                  id="inp-revenue"
+                  class="form-control"
+                  placeholder="Örn: 25M TL"
+                  maxlength="30"
+                />
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── HİBE & DESTEK UYGUNLUĞU ── -->
+          <div class="form-section">
+            <div class="form-section-title">🏛️ Hibe & Destek Uygunluğu</div>
+            <p class="form-section-hint">
+              Bu bilgiler KOSGEB, TÜBİTAK ve diğer programlara başvuru uygunluğunuzu değerlendirmek için kullanılır.
+              Daha doğru sonuçlar için tüm alanları doldurun.
+            </p>
+            <div class="form-grid-2">
+
+              <div class="form-group">
+                <label for="inp-kobi-olcegi">KOBİ Ölçeği</label>
+                <select id="inp-kobi-olcegi" class="form-control">
+                  <option value="">-- Seçin --</option>
+                  <option value="mikro">Mikro (&lt;10 çalışan)</option>
+                  <option value="kucuk">Küçük (10–49 çalışan)</option>
+                  <option value="orta">Orta (50–249 çalışan)</option>
+                  <option value="buyuk">Büyük (≥250 çalışan)</option>
+                </select>
+                <span id="kobi-auto-hint" class="kobi-auto-hint hidden" onclick="applyKobiHint()" title="Tıklayarak uygula"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="inp-kurulus-yili">Kuruluş Yılı</label>
+                <input
+                  type="number"
+                  id="inp-kurulus-yili"
+                  class="form-control"
+                  placeholder="Örn: 2018"
+                  min="1900"
+                  max="2099"
+                  aria-describedby="inp-kurulus-yili-hint"
+                />
+                <span id="inp-kurulus-yili-hint" class="text-xs text-muted">Bazı programlar şirket yaşı sınırlaması koyar</span>
+              </div>
+
+              <div class="form-group">
+                <label for="inp-mukellef-turu">Mükellefiyet Türü</label>
+                <select id="inp-mukellef-turu" class="form-control">
+                  <option value="">-- Seçin --</option>
+                  <option value="limited">Limited Şirketi (Ltd. Şti.)</option>
+                  <option value="anonim">Anonim Şirketi (A.Ş.)</option>
+                  <option value="sahis">Şahıs Firması</option>
+                  <option value="kooperatif">Kooperatif</option>
+                  <option value="diger">Diğer</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Özellikler</label>
+                <div class="form-checks">
+                  <label class="form-check">
+                    <input type="checkbox" id="inp-ihracat" />
+                    <span class="form-check-label">
+                      <strong>İhracat yapıyor</strong>
+                      <span>Yurt dışı satış veya ihracat belgesi mevcut</span>
+                    </span>
+                  </label>
+                  <label class="form-check">
+                    <input type="checkbox" id="inp-arge-dept" />
+                    <span class="form-check-label">
+                      <strong>Ar-Ge departmanı var</strong>
+                      <span>Resmi Ar-Ge birimi veya merkezi mevcut</span>
+                    </span>
+                  </label>
+                  <label class="form-check">
+                    <input type="checkbox" id="inp-osb" />
+                    <span class="form-check-label">
+                      <strong>Organize Sanayi Bölgesi'nde</strong>
+                      <span>OSB veya teknokent kiracısı</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── YETKİLİ BİLGİLERİ ── -->
+          <div class="form-section">
+            <div class="form-section-title">👤 Yetkili Bilgileri</div>
+            <div class="form-grid-2">
+
+              <div class="form-group">
+                <label for="inp-contact-person">Yetkili Adı Soyadı <span style="color:#ef4444">*</span></label>
+                <input
+                  type="text"
+                  id="inp-contact-person"
+                  class="form-control"
+                  placeholder="Örn: Ahmet Yılmaz"
+                  required
+                  maxlength="80"
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="inp-contact-title">Görevi / Unvanı</label>
+                <input
+                  type="text"
+                  id="inp-contact-title"
+                  class="form-control"
+                  placeholder="Örn: Genel Müdür"
+                  maxlength="80"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="inp-contact-phone">Telefon</label>
+                <input
+                  type="tel"
+                  id="inp-contact-phone"
+                  class="form-control"
+                  placeholder="Örn: 0224 xxx xx xx"
+                  maxlength="20"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="inp-contact-email">E-posta</label>
+                <input
+                  type="email"
+                  id="inp-contact-email"
+                  class="form-control"
+                  placeholder="Örn: iletisim@firma.com"
+                  maxlength="120"
+                />
+              </div>
+
+              <div class="form-group form-full">
+                <label for="inp-consultant">Danışman</label>
+                <input
+                  type="text"
+                  id="inp-consultant"
+                  class="form-control"
+                  placeholder="Değerlendirmeyi yapacak danışman adı"
+                  maxlength="80"
+                />
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── KAYDET ── -->
+          <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+            <button
+              type="button"
+              class="btn btn-secondary btn-lg"
+              onclick="goToDashboard()"
+              aria-label="İptal et ve dashboard'a dön"
+            >
+              İptal
+            </button>
+            <button
+              type="submit"
+              class="btn btn-primary btn-lg"
+              id="btn-save"
+              aria-label="Firmayı kaydet"
+            >
+              💾 Firmayı Kaydet
+            </button>
+          </div>
+
+        </form>
+
+      </div><!-- /firm-form-wrapper -->
+    </div><!-- /container -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/firma.js"></script>
+</body>
+</html>

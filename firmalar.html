@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDX D3A — Firma Listesi</title>
+  <meta name="description" content="D3A Dijital Dönüşüm Değerlendirmesi Firma Listesi" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <div class="header-logo" aria-hidden="true">🏭</div>
+        <div>
+          <div class="header-title">Firma Listesi</div>
+          <div class="header-subtitle">D3A Değerlendirme Firmaları &bull; Boğaziçi Üniversitesi Modeli</div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="badge badge-muted" title="Kayıtlı firma sayısı">
+          🏭 <span id="hdr-firm-count">0</span> Firma
+        </span>
+        <span class="badge badge-primary" title="D3A soru bankasındaki toplam soru sayısı">
+          ❓ 65 Soru
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container">
+
+      <!-- ── İSTATİSTİK KARTLARI ── -->
+      <div class="stats-grid" role="region" aria-label="Özet istatistikler">
+
+        <div class="stat-card animate-fadeIn delay-1" style="--accent-color: #3b82f6">
+          <div class="stat-icon" aria-hidden="true">🏭</div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Toplam Firma</div>
+        </div>
+
+        <div class="stat-card animate-fadeIn delay-2" style="--accent-color: #22c55e">
+          <div class="stat-icon" aria-hidden="true">✅</div>
+          <div class="stat-value" id="stat-completed">0</div>
+          <div class="stat-label">Değerlendirme Tamamlanan</div>
+        </div>
+
+        <div class="stat-card animate-fadeIn delay-3" style="--accent-color: #eab308">
+          <div class="stat-icon" aria-hidden="true">⏳</div>
+          <div class="stat-value" id="stat-progress">0</div>
+          <div class="stat-label">Devam Eden</div>
+        </div>
+
+        <div class="stat-card animate-fadeIn delay-4" style="--accent-color: #94a3b8">
+          <div class="stat-icon" aria-hidden="true">🆕</div>
+          <div class="stat-value" id="stat-new">0</div>
+          <div class="stat-label">Yeni Başvuru</div>
+        </div>
+      </div>
+
+      <!-- ── FİRMA TABLOSU ── -->
+      <section class="company-table-section animate-fadeIn" aria-label="Firma listesi">
+        <div class="section-header">
+          <h2 class="section-title">Firmalar</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a
+              href="coklu-karsilastirma.html"
+              class="btn btn-secondary"
+              aria-label="Firmaları karşılaştır"
+              title="Çoklu Firma Karşılaştırması"
+            >
+              🔀 Karşılaştır
+            </a>
+            <button
+              class="btn btn-primary"
+              onclick="goToAddFirm()"
+              aria-label="Yeni firma değerlendirmesi başlat"
+              title="Yeni Değerlendirme Ekle"
+            >
+              + Yeni Değerlendirme
+            </button>
+          </div>
+        </div>
+
+        <!-- ── FİLTRE BARI ── -->
+        <div class="filter-bar" id="filter-bar">
+          <div class="filter-search-wrap">
+            <span class="filter-search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="filter-search"
+              class="filter-search-input"
+              placeholder="Firma adı, sektör veya şehir..."
+              autocomplete="off"
+              aria-label="Firma ara"
+            />
+            <button class="filter-clear-btn hidden" id="filter-clear" aria-label="Aramayı temizle" title="Temizle">✕</button>
+          </div>
+
+          <div class="filter-status-pills" role="group" aria-label="Durum filtresi">
+            <button class="filter-pill active" data-status="all"         onclick="setStatusFilter('all',this)">Tümü <span class="filter-pill-count" id="pill-all">0</span></button>
+            <button class="filter-pill"        data-status="completed"   onclick="setStatusFilter('completed',this)">✅ Tamamlandı <span class="filter-pill-count" id="pill-completed">0</span></button>
+            <button class="filter-pill"        data-status="in_progress" onclick="setStatusFilter('in_progress',this)">⏳ Devam <span class="filter-pill-count" id="pill-in_progress">0</span></button>
+            <button class="filter-pill"        data-status="new"         onclick="setStatusFilter('new',this)">🆕 Yeni <span class="filter-pill-count" id="pill-new">0</span></button>
+          </div>
+
+          <select id="filter-sector" class="filter-select" onchange="setSectorFilter(this.value)" aria-label="Sektör filtrele">
+            <option value="">Tüm Sektörler</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper" role="region" aria-label="Firma tablosu" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Firma</th>
+                <th scope="col">Sektör</th>
+                <th scope="col">Çalışan</th>
+                <th scope="col">Durum</th>
+                <th scope="col">Tarih</th>
+                <th scope="col">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="company-tbody">
+              <!-- JS ile doldurulacak -->
+            </tbody>
+          </table>
+
+          <!-- Filtre sonucu yok -->
+          <div id="filter-no-results" class="empty-state hidden" role="status" aria-live="polite">
+            <div class="empty-state-icon" aria-hidden="true">🔍</div>
+            <div class="empty-state-title">Sonuç bulunamadı</div>
+            <div class="empty-state-desc">Arama veya filtre kriterlerinizle eşleşen firma yok.</div>
+            <button class="btn btn-ghost mt-md" onclick="clearSearch();setStatusFilter('all',document.querySelector('[data-status=all]'))" style="margin-top:12px;">
+              Filtreleri Temizle
+            </button>
+          </div>
+
+          <!-- Boş durum -->
+          <div id="empty-state" class="empty-state hidden" role="status" aria-live="polite">
+            <div class="empty-state-icon" aria-hidden="true">🏭</div>
+            <div class="empty-state-title">Henüz firma eklenmemiş</div>
+            <div class="empty-state-desc">
+              D3A değerlendirmesi yapmak için ilk firmayı ekleyin.
+            </div>
+            <button
+              class="btn btn-primary mt-md"
+              onclick="goToAddFirm()"
+              aria-label="İlk firmayı ekle"
+            >
+              + İlk Firmayı Ekle
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── D3A MODEL BİLGİSİ ── -->
+      <section class="model-info-section" aria-label="D3A model bilgisi">
+        <div class="model-info-header">
+          <h2>D3A Değerlendirme Modeli</h2>
+          <p>Boğaziçi Üniversitesi Endüstri 4.0 Platformu — 5 boyut, 65 soru, 5 olgunluk seviyesi</p>
+        </div>
+
+        <!-- 5 Boyut Kartları -->
+        <div class="dimensions-grid" role="list" aria-label="Değerlendirme boyutları">
+          <div class="dimension-card" role="listitem" style="--dim-color: #2563eb">
+            <div class="dimension-icon" aria-hidden="true">🏢</div>
+            <div class="dimension-name">Organizasyonel Yapı</div>
+            <div class="dimension-count">12 soru</div>
+          </div>
+          <div class="dimension-card" role="listitem" style="--dim-color: #059669">
+            <div class="dimension-icon" aria-hidden="true">🤝</div>
+            <div class="dimension-name">Müşteri Yönetimi</div>
+            <div class="dimension-count">12 soru</div>
+          </div>
+          <div class="dimension-card" role="listitem" style="--dim-color: #7c3aed">
+            <div class="dimension-icon" aria-hidden="true">🔧</div>
+            <div class="dimension-name">Ürün Geliştirme</div>
+            <div class="dimension-count">10 soru</div>
+          </div>
+          <div class="dimension-card" role="listitem" style="--dim-color: #dc2626">
+            <div class="dimension-icon" aria-hidden="true">🚚</div>
+            <div class="dimension-name">Tedarik Zinciri Yönetimi</div>
+            <div class="dimension-count">16 soru</div>
+          </div>
+          <div class="dimension-card" role="listitem" style="--dim-color: #ea580c">
+            <div class="dimension-icon" aria-hidden="true">🏭</div>
+            <div class="dimension-name">Üretim Yönetimi</div>
+            <div class="dimension-count">15 soru</div>
+          </div>
+        </div>
+
+        <!-- Olgunluk Seviyeleri -->
+        <div class="levels-grid" role="list" aria-label="Olgunluk seviyeleri">
+          <div class="level-card" role="listitem">
+            <div class="level-indicator">
+              <div class="level-dot" style="background: #ef4444" aria-hidden="true"></div>
+              <span class="level-num">Seviye 0</span>
+            </div>
+            <div class="level-name">🔴 Başlangıç</div>
+            <div class="level-desc">Hiç veri toplanmıyor ve kullanılmıyor</div>
+          </div>
+          <div class="level-card" role="listitem">
+            <div class="level-indicator">
+              <div class="level-dot" style="background: #f97316" aria-hidden="true"></div>
+              <span class="level-num">Seviye 1</span>
+            </div>
+            <div class="level-name">🟠 Temel</div>
+            <div class="level-desc">Veri toplanmaya başlanmış ama bütünleşik değil</div>
+          </div>
+          <div class="level-card" role="listitem">
+            <div class="level-indicator">
+              <div class="level-dot" style="background: #eab308" aria-hidden="true"></div>
+              <span class="level-num">Seviye 2</span>
+            </div>
+            <div class="level-name">🟡 Gelişen</div>
+            <div class="level-desc">Kısmi olarak bütünleşik sistemlere giriliyor</div>
+          </div>
+          <div class="level-card" role="listitem">
+            <div class="level-indicator">
+              <div class="level-dot" style="background: #22c55e" aria-hidden="true"></div>
+              <span class="level-num">Seviye 3</span>
+            </div>
+            <div class="level-name">🟢 İleri</div>
+            <div class="level-desc">Bütünleşik veri analizine dayalı karar destek sistemleri</div>
+          </div>
+          <div class="level-card" role="listitem">
+            <div class="level-indicator">
+              <div class="level-dot" style="background: #3b82f6" aria-hidden="true"></div>
+              <span class="level-num">Seviye 4</span>
+            </div>
+            <div class="level-name">🔵 Lider</div>
+            <div class="level-desc">Gerçek zamanlı sensörlerle sürekli bütünleşik veri akışı</div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

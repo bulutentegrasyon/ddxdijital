@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayarlar — DDX D3A</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/ayarlar.css" />
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <div class="header-logo" aria-hidden="true">⚙️</div>
+        <div>
+          <div class="header-title">Ayarlar</div>
+          <div class="header-subtitle">API anahtarı, veri yedekleme ve geri yükleme</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content" role="main">
+    <div class="container">
+
+      <div class="ay-grid">
+
+        <!-- SOL SÜTUN -->
+        <div class="ay-col">
+
+          <!-- API ANAHTARI -->
+          <section class="ay-card" aria-labelledby="api-title">
+            <div class="ay-card-header">
+              <div class="ay-card-icon">🤖</div>
+              <div>
+                <h2 class="ay-card-title" id="api-title">Anthropic API Anahtarı</h2>
+                <p class="ay-card-sub">Yol Haritası ve Dijital Analiz için gereklidir. Yoksa demo mod çalışır.</p>
+              </div>
+            </div>
+
+            <div class="ay-field-group">
+              <div class="ay-api-status" id="api-status"></div>
+
+              <div class="ay-api-input-wrap">
+                <input type="password" id="api-key-input"
+                       class="ay-input"
+                       placeholder="sk-ant-api03-…"
+                       autocomplete="off"
+                       spellcheck="false" />
+                <button class="ay-icon-btn" id="api-toggle-vis" title="Göster / Gizle" onclick="toggleApiKeyVisibility()">👁</button>
+              </div>
+
+              <div class="ay-btn-row">
+                <button class="ay-btn ay-btn--primary" onclick="saveApiKey()">💾 Kaydet</button>
+                <button class="ay-btn ay-btn--danger-outline" onclick="clearApiKey()">🗑 Sil</button>
+              </div>
+
+              <p class="ay-hint">
+                Anahtarınızı <strong>console.anthropic.com</strong> adresinden alabilirsiniz.
+                Anahtar yalnızca bu tarayıcının localStorage'ında saklanır, hiçbir sunucuya gönderilmez.
+              </p>
+            </div>
+          </section>
+
+          <!-- DEPOLAMA KULLANIMI -->
+          <section class="ay-card" aria-labelledby="storage-title">
+            <div class="ay-card-header">
+              <div class="ay-card-icon">💾</div>
+              <div>
+                <h2 class="ay-card-title" id="storage-title">Depolama Kullanımı</h2>
+                <p class="ay-card-sub">Tarayıcı localStorage'ında DDX verilerinin kapladığı alan.</p>
+              </div>
+            </div>
+
+            <div id="storage-info" class="ay-storage-info">
+              <div class="ay-storage-bar-wrap">
+                <div class="ay-storage-bar" id="storage-bar"></div>
+              </div>
+              <div class="ay-storage-stats" id="storage-stats"></div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- SAĞ SÜTUN -->
+        <div class="ay-col">
+
+          <!-- VERİ YEDEKLEMESİ -->
+          <section class="ay-card" aria-labelledby="backup-title">
+            <div class="ay-card-header">
+              <div class="ay-card-icon">📦</div>
+              <div>
+                <h2 class="ay-card-title" id="backup-title">Veri Yedekleme</h2>
+                <p class="ay-card-sub">Tüm firma verileri, cevaplar, yol haritaları JSON olarak indirilir.</p>
+              </div>
+            </div>
+
+            <div class="ay-field-group">
+              <div class="ay-backup-meta" id="backup-meta"></div>
+
+              <button class="ay-btn ay-btn--primary ay-btn--full" onclick="exportData()">
+                ⬇️ JSON Olarak İndir
+              </button>
+
+              <p class="ay-hint">
+                API anahtarı güvenlik nedeniyle yedeklemeye dahil <strong>edilmez</strong>.
+              </p>
+            </div>
+          </section>
+
+          <!-- VERİ GERİ YÜKLEME -->
+          <section class="ay-card" aria-labelledby="restore-title">
+            <div class="ay-card-header">
+              <div class="ay-card-icon">📂</div>
+              <div>
+                <h2 class="ay-card-title" id="restore-title">Veri Geri Yükleme</h2>
+                <p class="ay-card-sub">Daha önce alınan yedek dosyasını seçin. Mevcut verilerle birleştirilir.</p>
+              </div>
+            </div>
+
+            <div class="ay-field-group">
+              <label class="ay-file-label" for="import-file" id="import-file-label">
+                📁 Dosya seç (.json)
+              </label>
+              <input type="file" id="import-file" accept=".json" class="ay-file-input"
+                     onchange="onImportFileChange(this)" />
+
+              <button class="ay-btn ay-btn--blue ay-btn--full" id="import-btn"
+                      onclick="importData()" disabled>
+                ⬆️ Geri Yükle
+              </button>
+
+              <div id="import-alert" class="ay-alert hidden"></div>
+            </div>
+          </section>
+
+          <!-- TEHLİKELİ BÖLGE -->
+          <section class="ay-card ay-card--danger" aria-labelledby="danger-title">
+            <div class="ay-card-header">
+              <div class="ay-card-icon">⚠️</div>
+              <div>
+                <h2 class="ay-card-title" id="danger-title">Tehlikeli Bölge</h2>
+                <p class="ay-card-sub">Bu işlemler geri alınamaz. Önce yedek aldığınızdan emin olun.</p>
+              </div>
+            </div>
+
+            <div class="ay-field-group">
+              <button class="ay-btn ay-btn--danger ay-btn--full" onclick="clearAllData()">
+                🗑 Tüm Verileri Sil
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+      </div><!-- /ay-grid -->
+
+    </div>
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/ayarlar.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDX D3A — Analiz Paneli</title>
+  <meta name="description" content="DDX D3A Dijital Dönüşüm Değerlendirme İstatistik ve Analiz Paneli" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/analytics.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <div class="header-logo" aria-hidden="true">📊</div>
+        <div>
+          <div class="header-title">Analiz Paneli</div>
+          <div class="header-subtitle">D3A Değerlendirme İstatistikleri &bull; Genel Bakış</div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="badge badge-muted" title="Kayıtlı firma sayısı">
+          🏭 <span id="hdr-firm-count">0</span> Firma
+        </span>
+        <a href="firmalar.html" class="btn btn-secondary" style="font-size:0.82rem;padding:6px 14px;">
+          🏭 Firmalar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container">
+
+      <!-- ── KPI KARTLARI ── -->
+      <div class="kpi-grid" role="region" aria-label="Genel istatistikler">
+
+        <div class="kpi-card kpi-card--blue animate-fadeIn delay-1">
+          <div class="kpi-icon" aria-hidden="true">🏭</div>
+          <div class="kpi-value" id="kpi-total">0</div>
+          <div class="kpi-label">Toplam Firma</div>
+        </div>
+
+        <div class="kpi-card kpi-card--green animate-fadeIn delay-2">
+          <div class="kpi-icon" aria-hidden="true">✅</div>
+          <div class="kpi-value" id="kpi-completed">0</div>
+          <div class="kpi-label">Değerlendirme Tamamlandı</div>
+        </div>
+
+        <div class="kpi-card kpi-card--amber animate-fadeIn delay-3">
+          <div class="kpi-icon" aria-hidden="true">⏳</div>
+          <div class="kpi-value" id="kpi-in-progress">0</div>
+          <div class="kpi-label">Devam Eden</div>
+        </div>
+
+        <div class="kpi-card kpi-card--purple animate-fadeIn delay-4">
+          <div class="kpi-icon" aria-hidden="true">📈</div>
+          <div class="kpi-value font-mono" id="kpi-avg-score">—</div>
+          <div class="kpi-label">Ort. D3A Skoru &bull; <span id="kpi-avg-level" style="font-weight:700">—</span></div>
+        </div>
+
+      </div>
+
+      <!-- ── SATIR 1: Radar + Olgunluk Donut ── -->
+      <div class="analytics-row analytics-row--wide animate-fadeIn">
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">Boyut Performans Ortalaması</h3>
+            <p class="chart-card-sub">
+              Tamamlanan değerlendirmeler · Türkiye KOBİ ortalama karşılaştırması
+              (<span class="tr-ref">— TR Ort.</span>)
+            </p>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="radar-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">Olgunluk Seviyesi Dağılımı</h3>
+            <p class="chart-card-sub">Tamamlanan değerlendirmelerin seviye dağılımı</p>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-wrap--donut">
+            <canvas id="maturity-chart"></canvas>
+          </div>
+          <div id="maturity-legend" class="maturity-legend"></div>
+        </div>
+
+      </div>
+
+      <!-- ── SATIR 2: Boyut Barları + Sektör ── -->
+      <div class="analytics-row animate-fadeIn">
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">Boyut Bazlı Ortalama Puanlar</h3>
+            <p class="chart-card-sub">
+              Tamamlanan değerlendirmeler · 0–4 skala ·
+              <span class="tr-ref">— TR KOBİ Ort. referans çizgisi</span>
+            </p>
+          </div>
+          <div id="dim-bars" class="dim-bars"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">Sektör Dağılımı</h3>
+            <p class="chart-card-sub">Tüm firmalar sektör bazında</p>
+          </div>
+          <div id="sector-list" class="sector-list"></div>
+        </div>
+
+      </div>
+
+      <!-- ── SATIR 3: Leaderboard + Son Aktiviteler ── -->
+      <div class="analytics-row animate-fadeIn">
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">En Yüksek Skorlu Firmalar</h3>
+            <p class="chart-card-sub">Tamamlanan değerlendirmeler · Rapora gitmek için tıklayın</p>
+          </div>
+          <div id="leaderboard" class="leaderboard"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">Son Değerlendirmeler</h3>
+            <p class="chart-card-sub">Yakın tarihli firma aktiviteleri</p>
+          </div>
+          <div id="recent-activity" class="recent-activity"></div>
+        </div>
+
+      </div>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

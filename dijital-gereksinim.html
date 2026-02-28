@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dijital Gereksinim Analizi — DDX</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/dijital-gereksinim.css" />
+
+  <!-- html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       DEMO BANNER
+  ════════════════════════════════ -->
+  <div id="demo-banner" class="demo-banner hidden" role="alert">
+    <span>
+      <strong>Demo Modu</strong> — Örnek verilerle oluşturulmuştur. Gerçek analiz için API anahtarı ekleyin.
+    </span>
+    <button class="btn-api" onclick="dgOpenApiModal()">⚙️ API Anahtarı Ekle</button>
+  </div>
+
+  <!-- ════════════════════════════════
+       API KEY MODAL
+  ════════════════════════════════ -->
+  <div id="api-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2 class="modal-title">⚙️ API Ayarları</h2>
+      <p class="modal-desc">
+        Anthropic API anahtarınızı girerek gerçek yapay zeka analizi alın.
+        Anahtarınız yalnızca tarayıcınızda saklanır.
+      </p>
+      <label style="display:block;font-size:.8125rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px;" for="api-key-input">
+        Anthropic API Anahtarı
+      </label>
+      <input type="password" id="api-key-input" class="form-input" placeholder="sk-ant-api03-..."
+        autocomplete="off" spellcheck="false" style="width:100%;margin-bottom:10px;" />
+      <p class="modal-desc" style="margin-bottom:0;font-size:.75rem;">
+        API anahtarı oluşturmak için:
+        <a href="https://console.anthropic.com/account/keys" target="_blank" rel="noopener" style="color:var(--primary);">
+          console.anthropic.com
+        </a>
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" onclick="dgClearApiKey()">🗑 Anahtarı Sil</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary btn-sm" onclick="dgCloseApiModal()">İptal</button>
+          <button class="btn btn-primary btn-sm" onclick="dgSaveApiKey()">💾 Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header no-print" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <a id="btn-back" href="#" class="btn btn-ghost btn-sm" style="gap:6px;">
+          ← Firma Detay
+        </a>
+        <div>
+          <div id="hdr-firm-name" class="header-title">Yükleniyor...</div>
+          <div class="header-subtitle">Dijital Gereksinim & Teknoloji Analizi</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <button class="btn btn-ghost btn-sm" onclick="dgOpenApiModal()" title="API Ayarları">⚙️ API</button>
+        <button id="btn-reanalyze" class="btn btn-secondary btn-sm hidden"
+          onclick="dgReanalyze()" title="Yeniden analiz et">🔄 Yeniden</button>
+        <button class="btn btn-primary btn-sm no-print" onclick="dgDownloadPDF()" title="PDF İndir">📥 PDF İndir</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container" id="pdf-content">
+
+      <!-- Firma özet -->
+      <div class="dg-firm-card animate-fadeIn" id="dg-firm-card"></div>
+
+      <!-- ──────────────────────────────
+           GEREKSİNİM FORMU
+      ────────────────────────────── -->
+      <div id="form-section" class="dg-form-section animate-fadeIn">
+
+        <div class="dg-form-header">
+          <div class="dg-form-title">🔍 Dijital Gereksinim Analizi</div>
+          <div class="dg-form-subtitle">
+            D3A sonuçlarına ek olarak mevcut altyapınızı, bütçenizi ve önceliklerinizi
+            belirtin — yapay zeka size özel teknoloji yol haritası oluştursun.
+          </div>
+        </div>
+
+        <div class="dg-form-body">
+
+          <!-- 1. Mevcut sistemler -->
+          <div class="dg-form-group">
+            <div class="dg-form-group-label">
+              💻 Mevcut Dijital Sistemler
+              <span class="dg-form-hint">Kullandıklarınızı işaretleyin</span>
+            </div>
+            <div class="dg-checkbox-grid" id="chk-systems">
+              <label class="dg-check"><input type="checkbox" value="ERP" /> <span>ERP</span></label>
+              <label class="dg-check"><input type="checkbox" value="CRM" /> <span>CRM</span></label>
+              <label class="dg-check"><input type="checkbox" value="MES" /> <span>MES (Üretim)</span></label>
+              <label class="dg-check"><input type="checkbox" value="WMS" /> <span>WMS (Depo)</span></label>
+              <label class="dg-check"><input type="checkbox" value="BI" /> <span>BI / Dashboard</span></label>
+              <label class="dg-check"><input type="checkbox" value="EFatura" /> <span>E-Fatura / E-Arşiv</span></label>
+              <label class="dg-check"><input type="checkbox" value="Barkod" /> <span>Barkod Sistemi</span></label>
+              <label class="dg-check"><input type="checkbox" value="IoT" /> <span>IoT / Sensör</span></label>
+              <label class="dg-check"><input type="checkbox" value="Eticaret" /> <span>E-Ticaret</span></label>
+              <label class="dg-check"><input type="checkbox" value="Cloud" /> <span>Cloud / Bulut</span></label>
+              <label class="dg-check"><input type="checkbox" value="RPA" /> <span>Otomasyon / RPA</span></label>
+              <label class="dg-check"><input type="checkbox" value="Hicbiri" /> <span>Hiçbiri</span></label>
+            </div>
+          </div>
+
+          <!-- 2. Bütçe kartları -->
+          <div class="dg-form-group">
+            <div class="dg-form-group-label">
+              💰 Yatırım Bütçesi (12 ay)
+              <span class="dg-required">*</span>
+            </div>
+            <div class="dg-budget-grid" id="sel-budget" role="radiogroup" aria-label="Bütçe seçimi">
+              <button class="dg-budget-opt" data-value="&lt;50K" type="button">
+                <span class="dg-budget-opt-emoji">💡</span>
+                <span class="dg-budget-opt-val">&lt; 50K TL</span>
+                <span class="dg-budget-opt-label">Başlangıç</span>
+              </button>
+              <button class="dg-budget-opt" data-value="50-150K" type="button">
+                <span class="dg-budget-opt-emoji">🌱</span>
+                <span class="dg-budget-opt-val">50K — 150K</span>
+                <span class="dg-budget-opt-label">Temel</span>
+              </button>
+              <button class="dg-budget-opt" data-value="150-500K" type="button">
+                <span class="dg-budget-opt-emoji">🚀</span>
+                <span class="dg-budget-opt-val">150K — 500K</span>
+                <span class="dg-budget-opt-label">Kapsamlı</span>
+              </button>
+              <button class="dg-budget-opt" data-value="500K-1M" type="button">
+                <span class="dg-budget-opt-emoji">⚡</span>
+                <span class="dg-budget-opt-val">500K — 1M</span>
+                <span class="dg-budget-opt-label">Genişletilmiş</span>
+              </button>
+              <button class="dg-budget-opt" data-value="&gt;1M" type="button">
+                <span class="dg-budget-opt-emoji">🏆</span>
+                <span class="dg-budget-opt-val">1M TL +</span>
+                <span class="dg-budget-opt-label">Tam Dönüşüm</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Zaman horizonu -->
+          <div class="dg-form-group">
+            <div class="dg-form-group-label">⏱ Dönüşüm Takvimi</div>
+            <div class="dg-tl-opts" id="sel-timeline" role="radiogroup" aria-label="Takvim seçimi">
+              <button class="dg-tl-opt" data-value="12" type="button">
+                <span class="dg-tl-opt-icon">⚡</span>
+                <span class="dg-tl-opt-val">12 ay</span>
+                <span class="dg-tl-opt-sub">Hızlı</span>
+              </button>
+              <button class="dg-tl-opt dg-tl-opt--active" data-value="24" type="button">
+                <span class="dg-tl-opt-icon">🎯</span>
+                <span class="dg-tl-opt-val">24 ay</span>
+                <span class="dg-tl-opt-sub">Standart</span>
+              </button>
+              <button class="dg-tl-opt" data-value="36" type="button">
+                <span class="dg-tl-opt-icon">📐</span>
+                <span class="dg-tl-opt-val">36 ay</span>
+                <span class="dg-tl-opt-sub">Kademeli</span>
+              </button>
+              <button class="dg-tl-opt" data-value="48" type="button">
+                <span class="dg-tl-opt-icon">🌊</span>
+                <span class="dg-tl-opt-val">48 ay</span>
+                <span class="dg-tl-opt-sub">Uzun Vade</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Öncelikli süreçler -->
+          <div class="dg-form-group">
+            <div class="dg-form-group-label">
+              🎯 Öncelikli Süreçler
+              <span class="dg-form-hint">En fazla 3 seçin</span>
+            </div>
+            <div class="dg-checkbox-grid" id="chk-priorities">
+              <label class="dg-check"><input type="checkbox" value="Üretim" /> <span>Üretim / Operasyon</span></label>
+              <label class="dg-check"><input type="checkbox" value="Satis" /> <span>Satış / Pazarlama</span></label>
+              <label class="dg-check"><input type="checkbox" value="Stok" /> <span>Stok / Lojistik</span></label>
+              <label class="dg-check"><input type="checkbox" value="Muhasebe" /> <span>Muhasebe / Finans</span></label>
+              <label class="dg-check"><input type="checkbox" value="IK" /> <span>İnsan Kaynakları</span></label>
+              <label class="dg-check"><input type="checkbox" value="Kalite" /> <span>Kalite Yönetimi</span></label>
+              <label class="dg-check"><input type="checkbox" value="Arge" /> <span>Ar-Ge / Ürün Geliştirme</span></label>
+              <label class="dg-check"><input type="checkbox" value="Eticaret" /> <span>E-Ticaret / Dijital Satış</span></label>
+            </div>
+          </div>
+
+          <!-- 5. Ek notlar -->
+          <div class="dg-form-group">
+            <div class="dg-form-group-label">
+              📝 Ek Notlar
+              <span class="dg-form-hint">İsteğe bağlı</span>
+            </div>
+            <textarea id="txt-notes" class="dg-textarea"
+              placeholder="Özel gereksinim, mevcut sorun veya hedef belirtin…"
+              rows="3"></textarea>
+          </div>
+
+          <div id="form-error" class="hidden dg-form-error"></div>
+
+          <div class="dg-form-footer">
+            <button class="dg-btn-generate" onclick="dgGenerate()" id="btn-generate">
+              ✨ Teknoloji Analizi Oluştur
+            </button>
+            <p class="dg-generate-hint">
+              API anahtarı yoksa Demo mod çalışır &bull;
+              <button class="btn btn-ghost btn-sm" onclick="dgOpenApiModal()" style="padding:0 4px;font-size:inherit;">
+                API Anahtarı Ekle
+              </button>
+            </p>
+          </div>
+
+        </div><!-- /form-body -->
+      </div><!-- /form-section -->
+
+      <!-- Loading -->
+      <div id="loading-section" class="dg-loading hidden">
+        <div class="spinner"></div>
+        <div class="dg-loading-msg" id="loading-msg">🤖 Yapay zeka analiz ediyor...</div>
+        <div class="dg-loading-sub">20-40 saniye sürebilir. Lütfen bekleyin.</div>
+      </div>
+
+      <!-- ════════════════════════════
+           SONUÇLAR
+      ════════════════════════════ -->
+      <div id="analysis-results" class="dg-results">
+
+        <!-- 1. Dijital Konum -->
+        <section class="dg-section animate-fadeIn">
+          <div class="dg-section-header">
+            <h2 class="dg-section-title">📍 Dijital Dönüşüm Konumunuz</h2>
+          </div>
+          <div class="dg-konum-summary" id="konum-summary"></div>
+          <div class="dg-konum-grid">
+            <div class="dg-konum-col dg-konum-guclu">
+              <div class="dg-konum-col-title">✅ Güçlü Yönler</div>
+              <div id="konum-guclu" class="dg-konum-list"></div>
+            </div>
+            <div class="dg-konum-col dg-konum-eksik">
+              <div class="dg-konum-col-title">⚠️ Teknoloji Eksikleri</div>
+              <div id="konum-eksik" class="dg-konum-list"></div>
+            </div>
+            <div class="dg-konum-col dg-konum-firsat">
+              <div class="dg-konum-col-title">💡 Fırsatlar</div>
+              <div id="konum-firsat" class="dg-konum-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Teknoloji Önerileri -->
+        <section class="dg-section animate-fadeIn">
+          <div class="dg-section-header">
+            <h2 class="dg-section-title">💡 Teknoloji Stack Önerileri</h2>
+            <div class="dg-legend">
+              <span class="dg-badge dg-badge--acil">Acil</span>
+              <span class="dg-badge dg-badge--onemli">Önemli</span>
+              <span class="dg-badge dg-badge--planla">Planla</span>
+            </div>
+          </div>
+          <div id="tech-table" class="dg-tech-list"></div>
+        </section>
+
+        <!-- 3. Uygulama Takvimi -->
+        <section class="dg-section animate-fadeIn">
+          <div class="dg-section-header">
+            <h2 class="dg-section-title">🗓️ Uygulama Takvimi</h2>
+          </div>
+          <div class="dg-timeline-grid">
+            <div class="dg-tl-col dg-tl-col--1">
+              <div class="dg-tl-header">
+                <div class="dg-tl-circle">🌱</div>
+                <span class="dg-tl-badge">0 — 3 ay</span>
+                <div class="dg-tl-title">Hızlı Kazanımlar</div>
+              </div>
+              <div id="tl-faz1" class="dg-tl-items"></div>
+            </div>
+            <div class="dg-tl-col dg-tl-col--2">
+              <div class="dg-tl-header">
+                <div class="dg-tl-circle">🏗️</div>
+                <span class="dg-tl-badge">3 — 6 ay</span>
+                <div class="dg-tl-title">Temel Altyapı</div>
+              </div>
+              <div id="tl-faz2" class="dg-tl-items"></div>
+            </div>
+            <div class="dg-tl-col dg-tl-col--3">
+              <div class="dg-tl-header">
+                <div class="dg-tl-circle">🔗</div>
+                <span class="dg-tl-badge">6 — 12 ay</span>
+                <div class="dg-tl-title">Entegrasyon</div>
+              </div>
+              <div id="tl-faz3" class="dg-tl-items"></div>
+            </div>
+            <div class="dg-tl-col dg-tl-col--4">
+              <div class="dg-tl-header">
+                <div class="dg-tl-circle">🚀</div>
+                <span class="dg-tl-badge">12+ ay</span>
+                <div class="dg-tl-title">İleri Dönüşüm</div>
+              </div>
+              <div id="tl-faz4" class="dg-tl-items"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Bütçe & Yatırım -->
+        <section class="dg-section animate-fadeIn">
+          <div class="dg-section-header">
+            <h2 class="dg-section-title">💰 Bütçe Tahmini & Yatırım Getirisi</h2>
+          </div>
+          <div class="dg-budget-summary" id="budget-summary"></div>
+          <div id="budget-kalemler" class="dg-budget-kalemler"></div>
+          <div class="dg-support-card">
+            <div class="dg-support-title">🏛️ Yararlanılabilecek Hibe & Destekler</div>
+            <div id="support-list" class="dg-support-list"></div>
+          </div>
+        </section>
+
+        <!-- Alt bilgi -->
+        <div class="text-center mt-lg" style="padding-bottom:32px;">
+          <p class="text-xs text-muted">
+            Bu analiz D3A değerlendirme verileri ve firmaya özgü gereksinim bilgileri kullanılarak
+            Anthropic Claude yapay zeka modeli ile oluşturulmuştur.
+            DDX Dijital Dönüşüm Danışmanlığı · Öneriler firma koşulları ve piyasa değişkenleri gözetilerek uygulanmalıdır.
+          </p>
+        </div>
+
+      </div><!-- /analysis-results -->
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/dijital-gereksinim.js"></script>
+</body>
+</html>

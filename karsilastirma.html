@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İlerleme Takibi — DDX</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/karsilastirma.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header no-print" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <a
+          id="btn-back-report"
+          href="#"
+          class="btn btn-ghost btn-sm"
+          aria-label="Rapora geri dön"
+          style="gap:6px;"
+        >
+          ← Rapor
+        </a>
+        <div>
+          <div id="hdr-firm-name" class="header-title">Yükleniyor...</div>
+          <div class="header-subtitle">İlerleme Takibi</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <button
+          class="btn btn-primary btn-sm"
+          onclick="downloadProgressPDF()"
+          aria-label="İlerleme raporunu PDF olarak indir"
+          title="PDF İndir"
+        >
+          📥 PDF İndir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container" id="pdf-ks-content">
+
+      <!-- ── DEĞERLENDİRME SEÇİCİ ── -->
+      <div class="ks-selector-bar animate-fadeIn" role="group" aria-label="Karşılaştırılacak değerlendirmeler">
+        <label class="ks-selector-label" for="snap-a-select">Başlangıç:</label>
+        <select
+          id="snap-a-select"
+          class="ks-select"
+          onchange="onSnapChange()"
+          aria-label="Başlangıç değerlendirmesi seç"
+        >
+          <!-- JS ile doldurulacak -->
+        </select>
+
+        <span class="ks-vs-badge" aria-hidden="true">VS</span>
+
+        <label class="ks-selector-label" for="snap-b-select">Bitiş:</label>
+        <select
+          id="snap-b-select"
+          class="ks-select"
+          onchange="onSnapChange()"
+          aria-label="Bitiş değerlendirmesi seç"
+        >
+          <!-- JS ile doldurulacak -->
+        </select>
+      </div>
+
+      <!-- ── GENEL İLERLEME ── -->
+      <div class="ks-section animate-fadeIn">
+        <div class="section-header">
+          <h2 class="section-title">📈 Genel İlerleme</h2>
+        </div>
+
+        <div class="overall-progress-card" role="region" aria-label="Genel puan karşılaştırması">
+          <!-- Sol: Başlangıç -->
+          <div class="overall-score-block before">
+            <span class="overall-snap-tag" id="overall-a-name">—</span>
+            <span class="overall-score-val" id="overall-a-val">—</span>
+            <span class="overall-score-lbl" id="overall-a-label">—</span>
+            <span class="overall-score-date" id="overall-a-date">—</span>
+          </div>
+
+          <!-- Orta: Delta -->
+          <div class="overall-middle">
+            <div class="overall-delta" id="overall-delta" aria-label="Değişim">—</div>
+            <div class="overall-arrow" aria-hidden="true">→</div>
+          </div>
+
+          <!-- Sağ: Bitiş -->
+          <div class="overall-score-block after">
+            <span class="overall-snap-tag" id="overall-b-name">—</span>
+            <span class="overall-score-val" id="overall-b-val">—</span>
+            <span class="overall-score-lbl" id="overall-b-label">—</span>
+            <span class="overall-score-date" id="overall-b-date">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RADAR KARŞILAŞTIRMASI ── -->
+      <div class="ks-section animate-fadeIn">
+        <div class="section-header">
+          <h2 class="section-title">🕸️ Radar Karşılaştırması</h2>
+        </div>
+        <div class="ks-radar-wrap">
+          <div class="ks-radar-canvas-wrap">
+            <canvas id="ks-radar-chart" aria-label="Boyut radar karşılaştırması" role="img"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BOYUT BAZINDA İLERLEME ── -->
+      <div class="ks-section animate-fadeIn">
+        <div class="section-header">
+          <h2 class="section-title">📊 Boyut Bazında İlerleme</h2>
+        </div>
+        <div id="dim-progress-list" class="dim-progress-grid">
+          <!-- JS ile doldurulacak -->
+        </div>
+      </div>
+
+      <!-- ── SORU BAZINDA DEĞİŞİMLER ── -->
+      <div class="ks-section animate-fadeIn">
+        <div class="section-header">
+          <h2 class="section-title">📋 Soru Bazında Değişimler</h2>
+          <span id="qdiff-count" class="badge badge-muted">—</span>
+        </div>
+
+        <!-- Filtre butonları -->
+        <div class="qdiff-filter-row" role="group" aria-label="Soru filtresi">
+          <button
+            class="qdiff-filter-btn active"
+            onclick="setQdiffFilter('all', this)"
+            aria-pressed="true"
+          >
+            Tümü
+          </button>
+          <button
+            class="qdiff-filter-btn"
+            onclick="setQdiffFilter('up', this)"
+            aria-pressed="false"
+          >
+            ↑ Artan
+          </button>
+          <button
+            class="qdiff-filter-btn"
+            onclick="setQdiffFilter('down', this)"
+            aria-pressed="false"
+          >
+            ↓ Düşen
+          </button>
+          <button
+            class="qdiff-filter-btn"
+            onclick="setQdiffFilter('same', this)"
+            aria-pressed="false"
+          >
+            → Değişmeyen
+          </button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="qdiff-table" aria-label="Soru bazında değerlendirme karşılaştırması">
+            <thead>
+              <tr>
+                <th style="width:36px;"></th>
+                <th>Soru</th>
+                <th style="width:80px;">Başlangıç</th>
+                <th style="width:80px;">Bitiş</th>
+                <th style="width:80px;">Değişim</th>
+              </tr>
+            </thead>
+            <tbody id="qdiff-tbody">
+              <!-- JS ile doldurulacak -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Alt bilgi -->
+      <div class="text-center mt-lg" style="padding-bottom: 32px;">
+        <p class="text-xs text-muted">
+          Bu karşılaştırma D3A (Dijital Dönüşüm Değerlendirme Aracı) metodolojisine göre hazırlanmıştır.
+          &bull; Boğaziçi Üniversitesi Endüstri 4.0 Platformu
+        </p>
+      </div>
+
+    </div><!-- /container #pdf-ks-content -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/karsilastirma.js"></script>
+</body>
+</html>

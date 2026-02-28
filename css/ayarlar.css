@@ -1,0 +1,359 @@
+/**
+ * ayarlar.css — Ayarlar & Yedekleme Sayfası Stilleri
+ */
+
+/* ─── IZGARA DÜZENİ ─── */
+.ay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ay-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── KART ─── */
+.ay-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: border-color 0.15s;
+}
+
+.ay-card--danger {
+  border-color: rgba(239,68,68,0.25);
+  background: linear-gradient(135deg, rgba(239,68,68,0.04) 0%, var(--bg-surface) 60%);
+}
+
+.ay-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.ay-card-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.ay-card--danger .ay-card-icon {
+  background: rgba(239,68,68,0.1);
+  border-color: rgba(239,68,68,0.25);
+}
+
+.ay-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 3px;
+  letter-spacing: -0.01em;
+}
+
+.ay-card-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ─── ALAN GRUBU ─── */
+.ay-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── API DURUM ROZET ─── */
+.ay-api-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid;
+}
+
+.ay-api-status.has-key {
+  background: rgba(34,197,94,0.08);
+  color: #22c55e;
+  border-color: rgba(34,197,94,0.25);
+}
+
+.ay-api-status.no-key {
+  background: rgba(148,163,184,0.08);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+/* ─── INPUT ─── */
+.ay-input {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+
+.ay-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+}
+
+.ay-api-input-wrap {
+  position: relative;
+}
+
+.ay-api-input-wrap .ay-input {
+  padding-right: 44px;
+}
+
+.ay-icon-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-muted);
+  padding: 4px;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.12s;
+}
+
+.ay-icon-btn:hover { opacity: 1; }
+
+/* ─── BUTON SATIRI ─── */
+.ay-btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* ─── BUTONLAR ─── */
+.ay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: inherit;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.14s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ay-btn--full { width: 100%; }
+
+.ay-btn--primary {
+  background: rgba(59,130,246,0.12);
+  color: var(--primary);
+  border-color: rgba(59,130,246,0.3);
+}
+.ay-btn--primary:hover {
+  background: rgba(59,130,246,0.2);
+}
+
+.ay-btn--blue {
+  background: rgba(99,102,241,0.1);
+  color: #818cf8;
+  border-color: rgba(99,102,241,0.3);
+}
+.ay-btn--blue:hover { background: rgba(99,102,241,0.18); }
+
+.ay-btn--danger-outline {
+  background: transparent;
+  color: #ef4444;
+  border-color: rgba(239,68,68,0.3);
+}
+.ay-btn--danger-outline:hover { background: rgba(239,68,68,0.08); }
+
+.ay-btn--danger {
+  background: rgba(239,68,68,0.1);
+  color: #ef4444;
+  border-color: rgba(239,68,68,0.3);
+}
+.ay-btn--danger:hover { background: rgba(239,68,68,0.2); }
+
+.ay-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─── İPUCU METNİ ─── */
+.ay-hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ─── DEPOLAMA ─── */
+.ay-storage-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ay-storage-bar-wrap {
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.ay-storage-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #22c55e);
+  border-radius: 99px;
+  transition: width 0.6s ease;
+  width: 0%;
+}
+
+.ay-storage-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ay-storage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.ay-storage-label { color: var(--text-secondary); }
+
+.ay-storage-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ─── YEDEKLEME META ─── */
+.ay-backup-meta {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ay-backup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.ay-backup-label { color: var(--text-secondary); }
+
+.ay-backup-val {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+}
+
+/* ─── DOSYA INPUT ─── */
+.ay-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}
+
+.ay-file-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: 2px dashed var(--border);
+  cursor: pointer;
+  transition: all 0.14s;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  text-align: center;
+}
+
+.ay-file-label:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(59,130,246,0.06);
+}
+
+.ay-file-label.has-file {
+  border-color: rgba(34,197,94,0.4);
+  color: #22c55e;
+  background: rgba(34,197,94,0.06);
+  border-style: solid;
+}
+
+/* ─── UYARI ─── */
+.ay-alert {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid;
+}
+
+.ay-alert.hidden { display: none; }
+
+.ay-alert--success {
+  background: rgba(34,197,94,0.1);
+  color: #22c55e;
+  border-color: rgba(34,197,94,0.3);
+}
+
+.ay-alert--error {
+  background: rgba(239,68,68,0.1);
+  color: #ef4444;
+  border-color: rgba(239,68,68,0.3);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 860px) {
+  .ay-grid { grid-template-columns: 1fr; }
+}

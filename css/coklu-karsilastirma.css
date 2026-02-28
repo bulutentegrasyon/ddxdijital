@@ -1,0 +1,465 @@
+/**
+ * coklu-karsilastirma.css — Çoklu Firma Karşılaştırma Sayfası Stilleri
+ * ======================================================================
+ * Firma seçici, radar grafiği, boyut tablosu ve puan sıralaması.
+ */
+
+/* ─── FİRMA SEÇİCİ ─── */
+.ck-selector-section {
+  margin-bottom: 28px;
+}
+
+.ck-selector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.ck-selector-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.ck-selector-hint strong {
+  color: var(--text-secondary);
+}
+
+.ck-firm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.ck-firm-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.ck-firm-card:hover {
+  border-color: var(--primary);
+  background: var(--bg-elevated);
+}
+
+.ck-firm-card.selected {
+  background: var(--bg-elevated);
+}
+
+.ck-firm-card.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ck-firm-card.disabled:hover {
+  border-color: var(--border);
+  background: var(--bg-surface);
+}
+
+.ck-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 12px 0 0 12px;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.ck-firm-card.selected .ck-card-accent {
+  opacity: 1;
+}
+
+.ck-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ck-card-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.ck-card-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ck-firm-card.selected .ck-card-check {
+  border-color: transparent;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.ck-card-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.ck-card-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ck-card-score-val {
+  font-size: 1rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.ck-card-score-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-overlay);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ck-card-score-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+/* ─── SEÇİLEN ÖZET BAR ─── */
+.ck-selected-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.ck-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 20px;
+  font-size: 0.775rem;
+  font-weight: 600;
+  border: 1px solid;
+  cursor: default;
+}
+
+.ck-selected-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ck-empty-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ─── BÖLÜMLER ─── */
+.ck-section {
+  margin-bottom: 28px;
+}
+
+/* ─── RADAR ─── */
+.ck-radar-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.ck-radar-canvas-wrap {
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── BOYUT TABLOSU ─── */
+.ck-score-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 0.8125rem;
+}
+
+.ck-score-table thead th {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ck-score-table thead th:first-child {
+  text-align: left;
+  min-width: 160px;
+}
+
+.ck-score-table thead th:not(:first-child) {
+  text-align: center;
+}
+
+.ck-score-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+
+.ck-score-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.ck-score-table tbody tr:hover {
+  background: var(--bg-elevated);
+}
+
+.ck-score-table td {
+  padding: 11px 14px;
+  vertical-align: middle;
+}
+
+.ck-score-table td:not(:first-child) {
+  text-align: center;
+}
+
+.ck-firm-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ck-firm-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ck-firm-label-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.ck-score-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.ck-score-cell.best {
+  font-weight: 900;
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+/* ─── SIRALAMA ─── */
+.ck-ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ck-rank-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  transition: background 0.15s;
+}
+
+.ck-rank-card:hover {
+  background: var(--bg-elevated);
+}
+
+.ck-rank-num {
+  font-size: 1.5rem;
+  font-weight: 900;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1;
+}
+
+.ck-rank-num.top1 { color: #f59e0b; }
+.ck-rank-num.top2 { color: #94a3b8; }
+.ck-rank-num.top3 { color: #b45309; }
+
+.ck-rank-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ck-rank-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ck-rank-sector {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ck-rank-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ck-rank-bar-track {
+  flex: 1;
+  height: 5px;
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ck-rank-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.ck-rank-score-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ck-rank-score-val {
+  font-size: 1.75rem;
+  font-weight: 900;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1;
+}
+
+.ck-rank-score-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ─── BOŞ DURUM ─── */
+.ck-empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.ck-empty-state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.ck-empty-state-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.ck-empty-state-desc {
+  font-size: 0.875rem;
+  max-width: 320px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ─── PDF MODU ─── */
+body.pdf-mode {
+  --bg-base:        #ffffff;
+  --bg-surface:     #f8fafc;
+  --bg-elevated:    #f1f5f9;
+  --bg-overlay:     #f8fafc;
+  --border:         #e2e8f0;
+  --text-primary:   #0f172a;
+  --text-secondary: #334155;
+  --text-muted:     #64748b;
+  background-color: #ffffff !important;
+}
+
+body.pdf-mode .site-header       { display: none !important; }
+body.pdf-mode .ck-selector-section { display: none !important; }
+body.pdf-mode .ck-selected-bar   { display: none !important; }
+
+body.pdf-mode .ck-radar-wrap,
+body.pdf-mode .ck-score-table,
+body.pdf-mode .ck-rank-card {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+body.pdf-mode .ck-score-table thead th {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+}
+
+body.pdf-mode .ck-score-table tbody tr:hover { background: transparent !important; }
+body.pdf-mode .ck-rank-bar-track { background: #e2e8f0 !important; }
+
+body.pdf-mode p, body.pdf-mode span, body.pdf-mode div {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 800px) {
+  .ck-firm-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .ck-rank-card { grid-template-columns: 28px 1fr auto; gap: 10px; }
+  .ck-rank-score-val { font-size: 1.25rem; }
+  .ck-radar-canvas-wrap { height: 260px; }
+  .ck-score-table { font-size: 0.75rem; }
+}

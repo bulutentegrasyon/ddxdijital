@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firma Karşılaştırması — DDX</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/coklu-karsilastirma.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header no-print" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <a
+          href="index.html"
+          class="btn btn-ghost btn-sm"
+          aria-label="Dashboard'a geri dön"
+          style="gap:6px;"
+        >
+          ← Dashboard
+        </a>
+        <div>
+          <div class="header-title">Firma Karşılaştırması</div>
+          <div class="header-subtitle">Çoklu D3A Puan Analizi</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <button
+          id="btn-pdf"
+          class="btn btn-primary btn-sm hidden"
+          onclick="downloadCKPDF()"
+          aria-label="Karşılaştırma raporunu PDF olarak indir"
+          title="PDF İndir"
+        >
+          📥 PDF İndir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container" id="pdf-ck-content">
+
+      <!-- ── FİRMA SEÇİCİ ── -->
+      <div class="ck-selector-section no-print" role="region" aria-label="Karşılaştırılacak firmaları seç">
+        <div class="ck-selector-header">
+          <h2 class="section-title" style="margin:0;">🏭 Firma Seçin</h2>
+          <span class="ck-selector-hint" id="ck-selector-hint">
+            Karşılaştırmak istediğiniz firmaları seçin
+            <strong>(maks. 6)</strong>
+          </span>
+        </div>
+        <div id="ck-firm-grid" class="ck-firm-grid">
+          <!-- JS ile doldurulacak -->
+        </div>
+      </div>
+
+      <!-- ── SEÇİLEN FİRMALAR ── -->
+      <div id="ck-selected-bar" class="ck-selected-bar" role="status" aria-label="Seçilen firmalar">
+        <!-- JS ile doldurulacak -->
+      </div>
+
+      <!-- ── SONUÇLAR ── -->
+      <div id="ck-results">
+
+        <!-- ── BOŞ DURUM ── -->
+        <div id="ck-empty-state" class="ck-empty-state">
+          <div class="ck-empty-state-icon">📊</div>
+          <div class="ck-empty-state-title">Firma Seçilmedi</div>
+          <div class="ck-empty-state-desc">
+            Karşılaştırmak istediğiniz en az 2 firmayı yukarıdan seçin.
+            Radar grafiği ve puan tablosu otomatik güncellenir.
+          </div>
+        </div>
+
+        <!-- ── RADAR GRAFİĞİ ── -->
+        <div id="ck-radar-section" class="ck-section hidden animate-fadeIn">
+          <div class="section-header">
+            <h2 class="section-title">🕸️ Radar Karşılaştırması</h2>
+          </div>
+          <div class="ck-radar-wrap">
+            <div class="ck-radar-canvas-wrap">
+              <canvas id="ck-radar-chart" aria-label="Çoklu firma radar karşılaştırması" role="img"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── BOYUT TABLOSU ── -->
+        <div id="ck-table-section" class="ck-section hidden animate-fadeIn">
+          <div class="section-header">
+            <h2 class="section-title">📋 Boyut Puanları</h2>
+            <span class="badge badge-muted">En yüksek puan vurgulanır</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="ck-score-table" aria-label="Firma boyut puanları karşılaştırması">
+              <thead>
+                <tr>
+                  <th>Firma</th>
+                  <th>🏢 Org.</th>
+                  <th>🤝 Müşteri</th>
+                  <th>🔧 Ürün</th>
+                  <th>🚚 Tedarik</th>
+                  <th>🏭 Üretim</th>
+                  <th>⭐ Genel</th>
+                </tr>
+              </thead>
+              <tbody id="ck-score-tbody">
+                <!-- JS ile doldurulacak -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── PUAN SIRALAMASI ── -->
+        <div id="ck-ranking-section" class="ck-section hidden animate-fadeIn">
+          <div class="section-header">
+            <h2 class="section-title">🏆 Puan Sıralaması</h2>
+          </div>
+          <div id="ck-ranking-list" class="ck-ranking-list">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+
+        <!-- Alt bilgi -->
+        <div id="ck-footer" class="text-center mt-lg hidden" style="padding-bottom:32px;">
+          <p class="text-xs text-muted">
+            Bu karşılaştırma D3A (Dijital Dönüşüm Değerlendirme Aracı) metodolojisine göre hazırlanmıştır.
+            &bull; Boğaziçi Üniversitesi Endüstri 4.0 Platformu
+          </p>
+        </div>
+
+      </div><!-- /ck-results -->
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/coklu-karsilastirma.js"></script>
+</body>
+</html>

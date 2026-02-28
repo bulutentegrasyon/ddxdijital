@@ -1,0 +1,676 @@
+/**
+ * rapor.css — Değerlendirme Raporu Sayfasına Özel Stiller
+ * =========================================================
+ * rapor.html bileşen stilleri: özet kartı, radar/bar grafikler,
+ * boyut detay tablosu, gelişim önerileri, PDF çıktısı.
+ */
+
+/* ─── RAPOR BAŞLIK KARTI ─── */
+.report-hero {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #0c1628 60%, #0f1d35 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 36px 40px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top accent stripe */
+.report-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #2563eb 100%);
+  border-radius: 18px 18px 0 0;
+}
+
+/* Decorative background orb */
+.report-hero::after {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: 120px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.report-firm-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.report-firm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 14px;
+}
+
+.report-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.report-meta-item strong {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ─── GENEL PUAN (Donut) ─── */
+.overall-score-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 170px;
+  position: relative;
+  z-index: 1;
+}
+
+.overall-score-canvas-wrap {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.overall-score-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.overall-score-value {
+  font-size: 2.25rem;
+  font-weight: 900;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.overall-score-max {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.overall-level-badge {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 6px 18px;
+  border-radius: 20px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+/* ─── İKİ SÜTUN BÖLÜM (Radar + Bar) ─── */
+.report-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.chart-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 26px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top accent line on chart cards */
+.chart-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #2563eb, rgba(37,99,235,0.15));
+  border-radius: 14px 14px 0 0;
+}
+
+.chart-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Title left accent dot */
+.chart-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  background: #2563eb;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Radar çerçevesi */
+.radar-wrap {
+  position: relative;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── YATAY BAR GRAFİKLER ─── */
+.dim-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dim-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dim-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dim-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dim-bar-label-icon {
+  font-size: 0.95rem;
+}
+
+.dim-bar-scores {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dim-bar-score {
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.dim-bar-avg {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.dim-bar-track {
+  height: 10px;
+  background: var(--bg-elevated);
+  border-radius: 5px;
+  position: relative;
+  overflow: visible;
+}
+
+.dim-bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+}
+
+.dim-bar-avg-marker {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 18px;
+  background: #ef4444;
+  border-radius: 1px;
+  opacity: 0.7;
+}
+
+/* ─── BOYUT DETAY KARTLARI ─── */
+.dimension-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dim-detail-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  /* border-left set via inline --dim-color in JS */
+  border-left: 3px solid var(--dim-color, var(--primary));
+}
+
+.dim-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle color tint overlay using dimension color */
+.dim-detail-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--dim-color, transparent);
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.dim-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  position: relative;
+  z-index: 1;
+}
+
+/* level-badge used inside dim-detail-header via rapor.js */
+.level-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+
+.dim-detail-body {
+  padding: 18px 22px;
+}
+
+.questions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.q-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--bg-elevated);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.q-row:hover {
+  background: var(--bg-overlay);
+}
+
+.q-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  min-width: 22px;
+}
+
+.q-text {
+  flex: 1;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.q-level {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+/* ─── GELİŞİM ÖNERİLERİ ─── */
+.recommendations-section {
+  margin-bottom: 32px;
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.rec-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--dim-color, var(--primary));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.rec-card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  transform: translateY(-1px);
+}
+
+/* Dim label row in rec card */
+.rec-card > .flex:first-child {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rec-question {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.rec-levels {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rec-level-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rec-level-num {
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rec-level-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: 7px 10px;
+  background: var(--bg-elevated);
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  line-height: 1.4;
+}
+
+.rec-arrow {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 22px;
+}
+
+.rec-target .rec-level-desc {
+  border-color: var(--dim-color, var(--primary));
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ─── PDF MODU (body.pdf-mode) ─── */
+/*
+ * downloadPDF() çağrılmadan önce body'e bu class eklenir.
+ * html2canvas CSS değişkenlerini okur, bu yüzden dark tema
+ * PDF'de kontrast sorununa yol açar. Light tema override'ları
+ * tüm dark renkleri okunabilir açık renklerle değiştirir.
+ */
+
+/* CSS Değişken Override'ları (tüm var() kullananlar otomatik güncellenir) */
+body.pdf-mode {
+  --bg-base:        #ffffff;
+  --bg-surface:     #f8fafc;
+  --bg-elevated:    #f1f5f9;
+  --bg-overlay:     #f8fafc;
+  --border:         #e2e8f0;
+  --border-light:   #cbd5e1;
+  --text-primary:   #0f172a;
+  --text-secondary: #334155;
+  --text-muted:     #64748b;
+  background-color: #ffffff !important;
+}
+
+/* Header — PDF'e dahil etme */
+body.pdf-mode .site-header {
+  display: none !important;
+}
+
+/* Rapor hero — hardcoded dark rengi override et */
+body.pdf-mode .report-hero {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%) !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Firma adı — PDF'de koyu görünsün */
+body.pdf-mode .report-firm-name {
+  color: #0f172a !important;
+}
+
+/* Kart genel */
+body.pdf-mode .card,
+body.pdf-mode .chart-card,
+body.pdf-mode .dim-detail-card,
+body.pdf-mode .rec-card,
+body.pdf-mode .level-card {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Chart card top accent — PDF'de gizle */
+body.pdf-mode .chart-card::before {
+  display: none !important;
+}
+
+/* Boyut detay header */
+body.pdf-mode .dim-detail-header {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Dim detail header overlay — PDF'de gizle */
+body.pdf-mode .dim-detail-header::before {
+  display: none !important;
+}
+
+/* Soru satırları */
+body.pdf-mode .q-row {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Soru metni — ellipsis kaldır, tam metin göster */
+body.pdf-mode .q-text {
+  white-space: normal   !important;
+  overflow:    visible  !important;
+  text-overflow: clip   !important;
+  color: #334155 !important;
+}
+
+body.pdf-mode .q-num {
+  color: #64748b !important;
+}
+
+/* Bar grafiği */
+body.pdf-mode .dim-bar-track {
+  background: #e2e8f0 !important;
+}
+
+/* Öneri seviye kutuları */
+body.pdf-mode .rec-level-desc {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Öneri hedef kutusu */
+body.pdf-mode .rec-target .rec-level-desc {
+  background: #eff6ff !important;
+}
+
+/* Öneri başlık */
+body.pdf-mode .rec-question {
+  color: #0f172a !important;
+}
+
+/* Grafik satırı — PDF'de tek sütun (A4 genişliğine sığsın) */
+body.pdf-mode .report-charts-row {
+  grid-template-columns: 1fr !important;
+  page-break-inside: avoid;
+}
+
+/* Radar wrap PDF'de yükseklik sabitle */
+body.pdf-mode .radar-wrap {
+  height: 320px !important;
+}
+
+/* Bar listesi PDF'de tam genişlik */
+body.pdf-mode .dim-bar-list {
+  gap: 18px !important;
+}
+
+body.pdf-mode .dim-bar-label {
+  white-space: normal !important;
+  flex-wrap: wrap;
+}
+
+body.pdf-mode .dim-detail-card,
+body.pdf-mode .rec-card {
+  page-break-inside: avoid;
+}
+
+/* Rec card hover etkilerini iptal et */
+body.pdf-mode .rec-card {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Donut içi puan metni */
+body.pdf-mode .overall-score-value {
+  color: #0f172a !important;
+}
+
+body.pdf-mode .overall-score-max {
+  color: #64748b !important;
+}
+
+/* Firma meta bilgileri */
+body.pdf-mode .report-meta-item {
+  color: #334155 !important;
+}
+
+body.pdf-mode .report-meta-item strong {
+  color: #0f172a !important;
+}
+
+/* Grafik başlıkları */
+body.pdf-mode .chart-title {
+  color: #334155 !important;
+}
+
+/* Chart title accent çizgisi — PDF'de koyu */
+body.pdf-mode .chart-title::before {
+  background: #2563eb !important;
+}
+
+/* Boyut bar etiketleri */
+body.pdf-mode .dim-bar-label {
+  color: #0f172a !important;
+}
+
+body.pdf-mode .dim-bar-avg {
+  color: #64748b !important;
+}
+
+/* Gelişim önerisi ok */
+body.pdf-mode .rec-arrow {
+  color: #64748b !important;
+}
+
+/* Seviye numarası */
+body.pdf-mode .rec-level-num {
+  color: #64748b !important;
+}
+
+/* Genel metin rengi düzeltmesi */
+body.pdf-mode p,
+body.pdf-mode span,
+body.pdf-mode div {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ─── TARAYICI @print ─── */
+@media print {
+  .site-header      { display: none !important; }
+  .report-hero      { background: #f8fafc !important; }
+  .dim-detail-card  { break-inside: avoid; }
+  .chart-card       { break-inside: avoid; }
+  .rec-card         { break-inside: avoid; }
+  .dim-bar-avg-marker { display: none; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .report-hero           { grid-template-columns: 1fr; padding: 24px 20px; }
+  .overall-score-wrap    { flex-direction: row; gap: 16px; }
+  .report-charts-row     { grid-template-columns: 1fr; }
+  .recommendations-grid  { grid-template-columns: 1fr; }
+  .questions-grid        { grid-template-columns: 1fr; }
+}

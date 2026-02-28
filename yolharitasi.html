@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yol Haritası — DDX</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/yolharitasi.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       DEMO BANNER
+  ════════════════════════════════ -->
+  <div id="demo-banner" class="demo-banner hidden" role="alert">
+    <span>
+      <strong>Demo Modu</strong> — Bu yol haritası örnek verilerle oluşturulmuştur.
+      Gerçek yapay zeka analizi için Anthropic API anahtarınızı ekleyin.
+    </span>
+    <button class="btn-api" onclick="openApiModal()">⚙️ API Anahtarı Ekle</button>
+  </div>
+
+  <!-- ════════════════════════════════
+       API KEY MODAL
+  ════════════════════════════════ -->
+  <div id="api-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h2 class="modal-title" id="modal-title">⚙️ API Ayarları</h2>
+      <p class="modal-desc">
+        Anthropic API anahtarınızı girerek gerçek yapay zeka analizi alın.
+        Anahtarınız yalnızca tarayıcınızda saklanır, sunucuya gönderilmez.
+      </p>
+      <label style="display:block;font-size:.8125rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px;" for="api-key-input">
+        Anthropic API Anahtarı
+      </label>
+      <input
+        type="password"
+        id="api-key-input"
+        class="form-input"
+        placeholder="sk-ant-api03-..."
+        autocomplete="off"
+        spellcheck="false"
+        style="width:100%;margin-bottom:10px;"
+      />
+      <p class="modal-desc" style="margin-bottom:0;font-size:.75rem;">
+        API anahtarı oluşturmak için:
+        <a href="https://console.anthropic.com/account/keys" target="_blank" rel="noopener" style="color:var(--primary);">
+          console.anthropic.com
+        </a>
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" onclick="clearApiKey()">🗑 Anahtarı Sil</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary btn-sm" onclick="closeApiModal()">İptal</button>
+          <button class="btn btn-primary btn-sm" onclick="saveApiKey()">💾 Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <header class="site-header no-print" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <a
+          id="btn-back-report"
+          href="#"
+          class="btn btn-ghost btn-sm"
+          aria-label="Rapora geri dön"
+          title="Raporu Görüntüle"
+          style="gap:6px;"
+        >
+          ← Rapor
+        </a>
+        <div>
+          <div id="hdr-firm-name" class="header-title">Yükleniyor...</div>
+          <div class="header-subtitle">Dijital Dönüşüm Yol Haritası</div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <button
+          class="btn btn-ghost btn-sm"
+          onclick="openApiModal()"
+          aria-label="API ayarlarını aç"
+          title="API Ayarları"
+        >
+          ⚙️ API
+        </button>
+        <button
+          id="btn-regenerate"
+          class="btn btn-secondary btn-sm hidden"
+          onclick="localStorage.removeItem('ddx_roadmap_' + rhFirmaId); location.reload();"
+          aria-label="Yol haritasını yeniden üret"
+          title="Yeniden Üret"
+        >
+          🔄 Yeniden Üret
+        </button>
+        <button
+          class="btn btn-primary btn-sm"
+          onclick="downloadRoadmapPDF()"
+          aria-label="Yol haritasını PDF olarak indir"
+          title="PDF İndir"
+        >
+          📥 PDF İndir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════
+       ANA İÇERİK
+  ════════════════════════════════ -->
+  <main class="page-content" role="main">
+    <div class="container" id="pdf-roadmap-content">
+
+      <!-- ── FİRMA ÖZET KARTI ── -->
+      <div class="firm-summary-card animate-fadeIn" role="region" aria-label="Firma özeti">
+        <div>
+          <div class="firm-summary-name" id="sum-firm-name">—</div>
+          <div class="firm-summary-meta">
+            <span id="sum-sector">—</span>
+            <span id="sum-city">—</span>
+            <span id="sum-employees">—</span>
+            <span id="sum-revenue">—</span>
+          </div>
+          <div class="firm-dim-scores" id="sum-dim-chips">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+
+        <div class="firm-overall-wrap">
+          <div class="firm-overall-ring">
+            <canvas id="summary-donut" width="90" height="90" aria-label="Genel olgunluk puanı" role="img"></canvas>
+            <div class="firm-overall-text">
+              <div class="firm-overall-num" id="sum-overall-num">—</div>
+              <div class="firm-overall-max">/ 4.0</div>
+            </div>
+          </div>
+          <div id="sum-overall-badge" style="font-size:.8125rem;font-weight:700;color:var(--text-secondary);text-align:center;">—</div>
+        </div>
+      </div>
+
+      <!-- ── YOL HARİTASI ÜRET ── -->
+      <div id="generate-section" class="generate-section animate-fadeIn">
+        <div style="font-size:3rem;margin-bottom:12px;">🗺️</div>
+        <h2 style="font-size:1.25rem;font-weight:800;color:var(--text-primary);margin-bottom:8px;">
+          Dijital Dönüşüm Yol Haritanızı Oluşturun
+        </h2>
+        <p style="font-size:.875rem;color:var(--text-muted);max-width:480px;margin:0 auto 24px;line-height:1.6;">
+          D3A değerlendirme sonuçlarınıza dayalı, firmaya özel aksiyonlar, bütçe tahminleri
+          ve öncelik sırası yapay zeka ile otomatik hazırlanır.
+        </p>
+        <div id="error-msg" class="hidden" style="color:var(--danger);font-size:.875rem;margin-bottom:16px;padding:10px 16px;background:rgba(239,68,68,.1);border-radius:8px;border:1px solid rgba(239,68,68,.3);"></div>
+        <button class="btn-generate" onclick="generateRoadmap()" aria-label="Yol haritası oluştur">
+          ✨ Yol Haritası Oluştur
+        </button>
+        <p class="generate-hint">
+          API anahtarı yoksa Demo mod çalışır &bull;
+          <button class="btn btn-ghost btn-sm" onclick="openApiModal()" style="padding:0 4px;font-size:inherit;">
+            API Anahtarı Ekle
+          </button>
+        </p>
+      </div>
+
+      <!-- ── YÜKLEME ── -->
+      <div id="loading-section" class="loading-section hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="loading-msg" id="loading-msg">🤖 Yapay zeka analiz ediyor...</div>
+        <div class="loading-sub" id="loading-sub">15-30 saniye sürebilir. Lütfen bekleyin.</div>
+      </div>
+
+      <!-- ════════════════════════
+           SONUÇLAR
+      ════════════════════════ -->
+      <div id="roadmap-results" class="roadmap-results">
+
+        <!-- ── AKSİYON İLERLEME BANNER ── -->
+        <div id="action-progress-banner" class="action-progress-banner hidden" role="status" aria-label="Aksiyon ilerleme özeti">
+          <!-- JS ile doldurulacak -->
+        </div>
+
+        <!-- ── GENEL DEĞERLENDİRME ── -->
+        <div class="eval-section animate-fadeIn">
+          <div class="section-header">
+            <h2 class="section-title">📊 Genel Değerlendirme</h2>
+          </div>
+          <div class="eval-summary">
+            <p id="eval-summary-text">—</p>
+          </div>
+          <div class="eval-two-col">
+            <div class="eval-col guclu">
+              <div class="eval-col-title">✅ Güçlü Yönler</div>
+              <div id="guclu-list" class="eval-list">
+                <!-- JS ile doldurulacak -->
+              </div>
+            </div>
+            <div class="eval-col kritik">
+              <div class="eval-col-title">⚠️ Kritik Alanlar</div>
+              <div id="kritik-list" class="eval-list">
+                <!-- JS ile doldurulacak -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ZAMAN ÇİZELGESİ ── -->
+        <div class="timeline-section animate-fadeIn">
+          <div class="section-header">
+            <h2 class="section-title">📅 Zaman Çizelgesi</h2>
+          </div>
+          <div class="timeline-grid">
+
+            <div class="timeline-col short">
+              <div class="timeline-col-header">
+                <span class="timeline-col-badge">0 — 6 ay</span>
+                <div class="timeline-col-title">🟢 Kısa Vade</div>
+              </div>
+              <div id="tl-kisa" class="timeline-items">
+                <!-- JS ile doldurulacak -->
+              </div>
+            </div>
+
+            <div class="timeline-col mid">
+              <div class="timeline-col-header">
+                <span class="timeline-col-badge">6 — 12 ay</span>
+                <div class="timeline-col-title">🔵 Orta Vade</div>
+              </div>
+              <div id="tl-orta" class="timeline-items">
+                <!-- JS ile doldurulacak -->
+              </div>
+            </div>
+
+            <div class="timeline-col long">
+              <div class="timeline-col-header">
+                <span class="timeline-col-badge">12+ ay</span>
+                <div class="timeline-col-title">🟣 Uzun Vade</div>
+              </div>
+              <div id="tl-uzun" class="timeline-items">
+                <!-- JS ile doldurulacak -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── BOYUT AKSİYONLARI ── -->
+        <div class="dimensions-section animate-fadeIn">
+          <div class="section-header">
+            <h2 class="section-title">🎯 Boyut Bazlı Aksiyonlar</h2>
+            <span class="badge badge-muted">Mevcut → Hedef</span>
+          </div>
+          <div id="dim-actions-container">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+
+        <!-- ── BÜTÇE ÖZETİ ── -->
+        <div class="budget-section animate-fadeIn">
+          <div class="section-header">
+            <h2 class="section-title">💰 Bütçe Özeti</h2>
+          </div>
+          <div class="budget-cards">
+            <div class="budget-card short">
+              <div class="budget-card-label">🟢 Kısa Vade (0—6 ay)</div>
+              <div class="budget-card-value" id="budget-kisa">—</div>
+            </div>
+            <div class="budget-card mid">
+              <div class="budget-card-label">🔵 Orta Vade (6—12 ay)</div>
+              <div class="budget-card-value" id="budget-orta">—</div>
+            </div>
+            <div class="budget-card long">
+              <div class="budget-card-label">🟣 Uzun Vade (12+ ay)</div>
+              <div class="budget-card-value" id="budget-uzun">—</div>
+            </div>
+          </div>
+          <div class="support-card">
+            <div class="support-title">🏛️ Yararlanılabilecek Destekler</div>
+            <div id="support-list" class="support-list">
+              <!-- JS ile doldurulacak -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ÖNCELİK SIRASI ── -->
+        <div class="priority-section animate-fadeIn">
+          <div class="section-header">
+            <h2 class="section-title">🚀 Öncelik Sırası</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="priority-kategori oncelik1">Acil</span>
+              <span class="priority-kategori oncelik2">Önemli</span>
+              <span class="priority-kategori hizliKazanim">Hızlı Kazanım</span>
+              <span class="priority-kategori planla">Planla</span>
+            </div>
+          </div>
+          <div id="priority-grid" class="priority-grid">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+
+        <!-- Alt bilgi -->
+        <div class="text-center mt-lg" style="padding-bottom: 32px;">
+          <p class="text-xs text-muted">
+            Bu yol haritası D3A metodolojisi ve Anthropic Claude yapay zeka modeli kullanılarak oluşturulmuştur.
+            &bull; DDX Dijital Dönüşüm Danışmanlığı &bull;
+            Aksiyonlar firma koşulları gözetilerek uygulanmalıdır.
+          </p>
+        </div>
+
+      </div><!-- /roadmap-results -->
+
+    </div><!-- /container #pdf-roadmap-content -->
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/yolharitasi.js"></script>
+</body>
+</html>

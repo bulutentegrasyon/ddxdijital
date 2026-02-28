@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firma Detayı — DDX D3A</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Stiller -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/firma-detay.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-brand">
+        <a href="firmalar.html" class="header-back-btn" aria-label="Firmalar listesine dön" title="Firmalar">‹</a>
+        <div>
+          <div class="header-title" id="hdr-firm-name">Firma Detayı</div>
+          <div class="header-subtitle" id="hdr-firm-meta">Yükleniyor…</div>
+        </div>
+      </div>
+      <div class="header-meta" id="hdr-actions"></div>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK -->
+  <main class="page-content" role="main">
+    <div class="container">
+
+      <!-- Firma bilgi kartı -->
+      <div id="firm-info-card" class="fd-info-card animate-fadeIn"></div>
+
+      <!-- Puan kartları (tamamlanmış firmalar için) -->
+      <div id="fd-scores-section" class="fd-scores-section hidden"></div>
+
+      <!-- Dijital gereksinim analizi erişimi (tamamlanmış firmalar) -->
+      <div id="fd-digital-tool" class="fd-digital-tool hidden animate-fadeIn"></div>
+
+      <!-- Hibe & Destek programları erişimi (tamamlanmış firmalar) -->
+      <div id="fd-hibeler-tool" class="fd-digital-tool hidden animate-fadeIn"></div>
+
+      <!-- 5 adımlı süreç -->
+      <section class="fd-pipeline-section animate-fadeIn" aria-label="Analiz süreci adımları">
+        <div class="fd-pipeline-header">
+          <div class="fd-pipeline-title-group">
+            <h2 class="fd-pipeline-title">Analiz Süreci</h2>
+            <div class="fd-pipeline-progress" id="fd-progress-label"></div>
+          </div>
+          <div class="fd-pipeline-progress-bar-wrap">
+            <div class="fd-pipeline-progress-bar" id="fd-progress-bar"></div>
+          </div>
+        </div>
+        <div class="fd-pipeline" id="fd-pipeline" role="list"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Betikler -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/firma-detay.js"></script>
+</body>
+</html>
